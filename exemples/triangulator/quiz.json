@@ -38,10 +38,6 @@
    "name": "Outils"
   },
   {
-   "id": "code",
-   "name": "Lignes de code"
-  },
-  {
    "id": "oral",
    "name": "Décisions et oral"
   }
@@ -114,63 +110,6 @@
    ]
   },
   {
-   "id": "projet-4",
-   "cat": "projet",
-   "level": 2,
-   "type": "qcm",
-   "q": "Pourquoi les échanges entre composants se font-ils en binaire plutôt qu'en JSON ?",
-   "options": [
-    "C'est plus compact que du JSON pour beaucoup de points",
-    "Flask ne sait pas lire le JSON envoyé par les autres composants du projet",
-    "Un binaire est plus facile à lire et à déboguer qu'un JSON",
-    "Python n'a pas de bibliothèque standard pour lire du JSON"
-   ],
-   "why": "L'énoncé demande une représentation compacte, sinon les échanges coûtent cher. Un point ne prend que 8 octets.",
-   "covers": [
-    "triangulator/domain/point.py"
-   ],
-   "src": "README.md:145",
-   "show": [
-    "README.md:143-153"
-   ]
-  },
-  {
-   "id": "projet-5",
-   "cat": "projet",
-   "level": 1,
-   "type": "qcm",
-   "q": "Où sont décrites les API des composants ?",
-   "options": [
-    "Dans api/triangulator.yml et api/point_set_manager.yml",
-    "Dans le README.md, qui liste chaque route avec ses codes de réponse",
-    "Dans pyproject.toml, sous une section [tool.openapi] des routes",
-    "Dans le Makefile, au-dessus de chaque cible qui lance le serveur"
-   ],
-   "why": "Les deux fichiers yml disent quelles routes existent et quels codes de réponse sont possibles. Les tests s'appuient dessus.",
-   "src": "api/triangulator.yml:1",
-   "show": [
-    "api/triangulator.yml:1-9"
-   ]
-  },
-  {
-   "id": "projet-6",
-   "cat": "projet",
-   "level": 1,
-   "type": "qcm",
-   "q": "Qu'est-ce qui est évalué en priorité dans ce TP ?",
-   "options": [
-    "La qualité et la pertinence des tests",
-    "La vitesse d'exécution de l'algorithme final",
-    "Le nombre de lignes de code écrites au total",
-    "La mise en forme de la documentation HTML"
-   ],
-   "why": "L'énoncé le dit : l'implémentation est secondaire, il faut surtout mettre en place tous les tests qui permettent de la vérifier.",
-   "src": "README.md:11",
-   "show": [
-    "README.md:9-19"
-   ]
-  },
-  {
    "id": "projet-7",
    "cat": "projet",
    "level": 1,
@@ -187,40 +126,6 @@
    "show": [
     "triangulator/infrastructure/client/point_set_manager_client.py:12-30",
     "triangulator/main.py:17-20"
-   ]
-  },
-  {
-   "id": "projet-8",
-   "cat": "projet",
-   "level": 1,
-   "type": "qcm",
-   "q": "Que doit contenir le RETEX.md ?",
-   "options": [
-    "Ton retour d'expérience : bien, mal, et ce que tu ferais autrement",
-    "La documentation complète de chaque fonction et de chaque classe, générée avec pdoc",
-    "La liste de tous les tests qui passent, avec la couverture détaillée de chacun",
-    "Le plan de tests écrit à la première séance, recopié tel quel dans le rapport"
-   ],
-   "why": "C'est l'un des 4 rendus : PLAN.md (séance 1), le projet avec les tests seuls (séance 4), le projet complet et le RETEX.md (dernière séance).",
-   "src": "README.md:283",
-   "show": [
-    "README.md:281-290"
-   ]
-  },
-  {
-   "id": "projet-9",
-   "cat": "projet",
-   "level": 1,
-   "type": "vf",
-   "q": "Un PointSet de 2 points occupe 20 octets en binaire.",
-   "truth": true,
-   "why": "4 octets pour le nombre de points, puis 8 octets par point : 4 + 2 × 8 = 20.",
-   "covers": [
-    "triangulator/domain/point.py"
-   ],
-   "src": "triangulator/domain/binary_codec.py:35",
-   "show": [
-    "triangulator/domain/binary_codec.py:35-41"
    ]
   },
   {
@@ -250,54 +155,6 @@
    ]
   },
   {
-   "id": "archi-2",
-   "cat": "archi",
-   "level": 1,
-   "type": "qcm",
-   "q": "Où se trouvent les routes Flask ?",
-   "options": [
-    "infrastructure/controller/triangulation_controller.py",
-    "application/service/triangulation_service.py",
-    "domain/binary_codec.py",
-    "main.py"
-   ],
-   "why": "L'infrastructure, c'est la partie qui reçoit les requêtes HTTP et qui répond. Elle contient aussi le client qui appelle le PointSetManager.",
-   "src": "triangulator/domain/binary_codec.py:1",
-   "covers": [
-    "triangulator/application/service/triangulation_service.py",
-    "triangulator/domain/binary_codec.py",
-    "triangulator/infrastructure/controller/triangulation_controller.py",
-    "triangulator/main.py"
-   ],
-   "show": [
-    "triangulator/domain/binary_codec.py:1-12"
-   ]
-  },
-  {
-   "id": "archi-3",
-   "cat": "archi",
-   "level": 1,
-   "type": "qcm",
-   "q": "Quel fichier orchestre : récupérer le PointSet, le décoder, trianguler, puis encoder la réponse ?",
-   "options": [
-    "application/service/triangulation_service.py",
-    "infrastructure/controller/triangulation_controller.py",
-    "domain/binary_codec.py",
-    "infrastructure/client/point_set_manager_client.py"
-   ],
-   "why": "Le service ne fait ni HTTP ni calcul lui-même : il appelle le client, le codec et l'algorithme dans le bon ordre.",
-   "src": "triangulator/domain/binary_codec.py:1",
-   "covers": [
-    "triangulator/application/service/triangulation_service.py",
-    "triangulator/domain/binary_codec.py",
-    "triangulator/infrastructure/controller/triangulation_controller.py",
-    "triangulator/main.py"
-   ],
-   "show": [
-    "triangulator/domain/binary_codec.py:1-12"
-   ]
-  },
-  {
    "id": "archi-4",
    "cat": "archi",
    "level": 2,
@@ -320,27 +177,6 @@
    ]
   },
   {
-   "id": "archi-5",
-   "cat": "archi",
-   "level": 2,
-   "type": "qcm",
-   "q": "Le service reçoit son client dans ~__init__~. Comment s'appelle ce principe en Spring ?",
-   "options": [
-    "L'injection de dépendances",
-    "L'héritage multiple de classes",
-    "Le polymorphisme de méthodes",
-    "Le pattern Singleton"
-   ],
-   "why": "C'est de l'injection par constructeur, faite à la main : main.py assemble client, service et application, et les tests donnent un faux client.",
-   "covers": [
-    "triangulator/main.py"
-   ],
-   "src": "triangulator/application/service/triangulation_service.py:14",
-   "show": [
-    "triangulator/application/service/triangulation_service.py:14-16"
-   ]
-  },
-  {
    "id": "archi-6",
    "cat": "archi",
    "level": 2,
@@ -360,27 +196,6 @@
    "show": [
     "triangulator/infrastructure/controller/triangulation_controller.py:19-42",
     "triangulator/main.py:17-20"
-   ]
-  },
-  {
-   "id": "archi-7",
-   "cat": "archi",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait le fichier ~main.py~ ?",
-   "options": [
-    "Il assemble client, service et app Flask, et lance le serveur",
-    "Il contient l'algorithme de triangulation et le codec binaire",
-    "Il lance tous les tests puis génère la documentation",
-    "Il définit les routes Flask et la vérification de l'identifiant reçu dans l'URL"
-   ],
-   "why": "Lancement : ~python -m triangulator.main~ (port 8000). L'adresse du PointSetManager vient de la variable d'environnement POINT_SET_MANAGER_URL, par défaut http://localhost:5000.",
-   "src": "triangulator/main.py:1",
-   "covers": [
-    "triangulator/main.py"
-   ],
-   "show": [
-    "triangulator/main.py:1-12"
    ]
   },
   {
@@ -408,148 +223,87 @@
    ]
   },
   {
-   "id": "archi-9",
+   "cat": "archi",
+   "level": 2,
+   "type": "trou",
+   "q": "Complète la conversion d'erreur dans le service.",
+   "why": "Le codec lève InvalidBinaryFormatError. Le service la transforme en TriangulationError, que le controller traduit en réponse 500.",
+   "src": "triangulator/application/service/triangulation_service.py:24",
+   "show": [
+    "triangulator/application/service/triangulation_service.py:23-26",
+    "triangulator/infrastructure/controller/triangulation_controller.py:37-38"
+   ],
+   "code": "try:\n    points = decode_point_set(data)\nexcept ___1___ as error:\n    raise ___2___(\"PointSet recu invalide\") from error",
+   "blanks": [
+    {
+     "options": [
+      "InvalidBinaryFormatError",
+      "TriangulationError",
+      "ValueError",
+      "KeyError"
+     ]
+    },
+    {
+     "options": [
+      "TriangulationError",
+      "InvalidBinaryFormatError",
+      "PointSetNotFoundError",
+      "ValueError"
+     ]
+    }
+   ],
+   "covers": [
+    "triangulator/application/service/triangulation_service.py::TriangulationService",
+    "triangulator/application/service/triangulation_service.py::TriangulationService.triangulate"
+   ],
+   "id": "archi-13"
+  },
+  {
+   "cat": "archi",
+   "level": 1,
+   "type": "ordre",
+   "q": "Remets dans l'ordre le chemin d'une requête GET /triangulation/{id}.",
+   "why": "Controller (infrastructure) puis service (application) puis client (infrastructure) puis codec et algorithme (domain), puis le chemin du retour.",
+   "src": "triangulator/application/service/triangulation_service.py:18",
+   "show": [
+    "triangulator/application/service/triangulation_service.py:18-29"
+   ],
+   "items": [
+    "Le controller vérifie que l'id est un UUID",
+    "Le service demande le PointSet au client",
+    "Le client HTTP appelle le PointSetManager",
+    "Le codec décode les octets en liste de Point",
+    "L'algorithme calcule la liste de Triangle",
+    "Le codec encode la réponse et le controller renvoie 200"
+   ],
+   "covers": [
+    "triangulator/application/service/triangulation_service.py::TriangulationService",
+    "triangulator/application/service/triangulation_service.py::TriangulationService.triangulate"
+   ],
+   "id": "archi-16"
+  },
+  {
    "cat": "archi",
    "level": 2,
    "type": "qcm",
-   "q": "Que change ~@dataclass(frozen=True)~ sur la classe ~Point~ ?",
-   "options": [
-    "Constructeur, == et hash générés, x et y non modifiables",
-    "Le point devient une fonction qui renvoie ses deux coordonnées",
-    "Le point est enregistré dans un fichier à chaque modification",
-    "Rien : c'est une simple indication pour les outils de typage"
+   "q": "Dans ~TriangulationService.triangulate~, quelle erreur du client remonte sans être transformée ?",
+   "why": "Seule l'erreur du codec est convertie par le service. Les erreurs du client (introuvable, indisponible) traversent le service et sont traduites en codes HTTP par le controller.",
+   "src": "triangulator/application/service/triangulation_service.py:21",
+   "show": [
+    "triangulator/application/service/triangulation_service.py:18-29",
+    "triangulator/infrastructure/controller/triangulation_controller.py:33-34"
    ],
-   "why": "C'est l'équivalent d'un record Java. Le hash généré sert à retirer les doublons avec un ~set~ dans l'algorithme.",
-   "src": "triangulator/domain/point.py:10",
+   "options": [
+    "PointSetNotFoundError : le controller la transforme ensuite en réponse 404",
+    "InvalidBinaryFormatError : le controller la transforme en 500",
+    "TriangulationError : levée par le client HTTP dès que urlopen échoue",
+    "ValueError : levée par uuid dans le service"
+   ],
    "covers": [
-    "triangulator/domain/point.py",
-    "triangulator/domain/point.py::Point"
+    "triangulator/application/service/triangulation_service.py::TriangulationService",
+    "triangulator/application/service/triangulation_service.py::TriangulationService.triangulate"
    ],
-   "show": [
-    "triangulator/domain/point.py:10-14",
-    "triangulator/domain/binary_codec.py:1-3"
-   ]
-  },
-  {
-   "id": "archi-10",
-   "cat": "archi",
-   "level": 1,
-   "type": "qcm",
-   "q": "Combien d'exceptions maison y a-t-il dans le projet ?",
-   "options": [
-    "4",
-    "8",
-    "2",
-    "12"
-   ],
-   "why": "InvalidBinaryFormatError, PointSetNotFoundError, PointSetManagerUnavailableError, TriangulationError. Ton plan en annonçait 8 : l'id invalide (400) est vérifié directement dans le controller, sans exception.",
-   "src": "triangulator/domain/exceptions.py:1",
-   "covers": [
-    "triangulator/domain/exceptions.py",
-    "triangulator/domain/exceptions.py::InvalidBinaryFormatError",
-    "triangulator/domain/exceptions.py::PointSetNotFoundError",
-    "triangulator/domain/exceptions.py::PointSetManagerUnavailableError",
-    "triangulator/domain/exceptions.py::TriangulationError"
-   ],
-   "show": [
-    "triangulator/domain/exceptions.py:1-12"
-   ]
-  },
-  {
-   "id": "archi-11",
-   "cat": "archi",
-   "level": 2,
-   "type": "qcm",
-   "q": "Où sont rangés les tests par rapport au code ?",
-   "options": [
-    "Dans tests/, avec la même arborescence que triangulator/",
-    "Dans le même dossier que chaque fichier de code, avec le suffixe _test",
-    "Dans un seul gros fichier tests.py à la racine du projet",
-    "Dans le dossier docs/, à côté de la documentation générée"
-   ],
-   "why": "Comme src/main et src/test en Java. Un fichier de test par fichier de code, et les tests de perf à part dans tests/perf/.",
-   "src": "tests/domain/test_binary_codec.py:1",
-   "show": [
-    "tests/domain/test_binary_codec.py:1-12"
-   ]
-  },
-  {
-   "id": "archi-12",
-   "cat": "archi",
-   "level": 2,
-   "type": "vf",
-   "q": "Le domain dépend de Flask.",
-   "truth": false,
-   "why": "Faux : le domain ne dépend de rien. C'est tout l'intérêt : on teste la logique sans serveur ni réseau.",
-   "src": "triangulator/domain/binary_codec.py:3",
-   "show": [
-    "triangulator/domain/binary_codec.py:1-7"
-   ]
-  },
-  {
-   "id": "binaire-1",
-   "cat": "binaire",
-   "level": 1,
-   "type": "qcm",
-   "q": "Que signifie ~struct.pack(\"<I\", 1)~ ?",
-   "options": [
-    "Un entier positif de 4 octets valant 1 : 01 00 00 00",
-    "Un décimal de 4 octets valant 1.0, soit 00 00 80 3f en octets",
-    "Un entier positif de 8 octets valant 1 : 01 00 00 00 00 00 00 00",
-    "La chaîne de 2 caractères « <I » écrite en octets"
-   ],
-   "why": "~I~ = entier positif sur 4 octets (le unsigned long de l'énoncé). C'est le format du compteur : nombre de points, nombre de triangles.",
-   "src": "triangulator/domain/binary_codec.py:37",
-   "show": [
-    "triangulator/domain/binary_codec.py:35-41",
-    "triangulator/domain/binary_codec.py:61-64"
-   ]
-  },
-  {
-   "id": "binaire-2",
-   "cat": "binaire",
-   "level": 1,
-   "type": "qcm",
-   "q": "Que veut dire ~\"<ff\"~ ?",
-   "options": [
-    "Deux décimaux (float) de 4 octets chacun : 8 octets",
-    "Un décimal de 8 octets : la partie entière x suivie de la partie décimale y",
-    "Deux entiers de 2 octets chacun, donc 4 octets en tout",
-    "Deux caractères codés sur 4 octets : un pour x, un pour y"
-   ],
-   "why": "Chaque ~f~ est un float de 4 octets. Un point = x puis y = 8 octets.",
-   "covers": [
-    "triangulator/domain/point.py"
-   ],
-   "src": "triangulator/domain/binary_codec.py:39",
-   "show": [
-    "triangulator/domain/binary_codec.py:35-41",
-    "triangulator/domain/binary_codec.py:61-64"
-   ]
-  },
-  {
-   "id": "binaire-3",
-   "cat": "binaire",
-   "level": 1,
-   "type": "qcm",
-   "q": "Que représente ~\"<III\"~ dans ce projet ?",
-   "options": [
-    "Les 3 indices d'un triangle : 12 octets",
-    "Les 3 points d'un triangle, 24 octets au total",
-    "Le nombre de triangles, sur 12 octets",
-    "Les 3 coordonnées d'un point, 12 octets au total"
-   ],
-   "why": "Trois entiers de 4 octets : l'indice des 3 sommets d'un triangle dans la liste de points.",
-   "src": "triangulator/domain/triangle.py:1",
-   "covers": [
-    "triangulator/domain/triangle.py"
-   ],
-   "show": [
-    "triangulator/domain/triangle.py:1-12"
-   ],
-   "allow": [
-    "similar"
-   ]
+   "id": "archi-17"
   },
   {
    "id": "binaire-4",
@@ -594,34 +348,13 @@
    }
   },
   {
-   "id": "binaire-6",
-   "cat": "binaire",
-   "level": 1,
-   "type": "saisie",
-   "q": "Combien d'octets faut-il pour un PointSet de 100 points ?",
-   "why": "4 + 100 × 8 = 804. Il ne faut pas oublier les 4 octets du compteur.",
-   "src": "triangulator/domain/binary_codec.py:15",
-   "show": [
-    "triangulator/domain/binary_codec.py:10-24",
-    "triangulator/domain/binary_codec.py:28-31"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "804"
-   ],
-   "verify": {
-    "cmd": "python -c \"from triangulator.domain.binary_codec import encode_point_set as e; from triangulator.domain.point import Point as P; print(len(e([P(0.0,0.0)]*100)))\"",
-    "expect": "804"
-   }
-  },
-  {
    "id": "binaire-7",
    "cat": "binaire",
    "level": 2,
    "type": "qcm",
    "q": "Pourquoi 0.1 ne ressort-il pas exactement pareil après un encodage puis un décodage ?",
    "options": [
-    "Un float de 4 octets est moins précis : 0.1 → 0.10000000149…",
+    "Un float de 4 octets est moins précis que celui de Python : 0.1 → 0.10000000149…",
     "struct arrondit toujours les décimaux à l'entier le plus proche",
     "Le < inverse l'ordre des chiffres après la virgule",
     "Le décodage ajoute un petit bruit aléatoire pour éviter les doublons"
@@ -633,105 +366,62 @@
    ]
   },
   {
-   "id": "binaire-8",
    "cat": "binaire",
    "level": 2,
-   "type": "qcm",
-   "q": "Pourquoi les tests utilisent-ils des valeurs comme 1.5, 0.5 ou -3.25 ?",
-   "options": [
-    "Elles sont exactes sur 4 octets : == marche après un aller-retour",
-    "Ce sont des valeurs qui évitent la division par zéro dans l'algorithme de triangulation",
-    "Python refuse les nombres entiers dans struct.pack avec le format f",
-    "Ces valeurs donnent des triangles plus simples à vérifier à la main"
-   ],
-   "why": "Avec 0.1, le test échouerait alors que le code est juste. 1.5, 0.5 et -3.25 sont des sommes de puissances de 2 : elles sont exactes.",
-   "src": "tests/domain/test_binary_codec.py:43",
+   "type": "saisie",
+   "q": "Écris en hexadécimal les 4 octets de ~struct.pack(\"<I\", 258)~ (séparés par des espaces).",
+   "why": "258 = 0x0102. Le ~<~ écrit le petit bout d'abord : 02 01 00 00. Essaie dans l'onglet Labo.",
+   "src": "triangulator/domain/binary_codec.py:37",
    "show": [
-    "tests/domain/test_binary_codec.py:41-48"
-   ]
+    "triangulator/domain/binary_codec.py:35-41"
+   ],
+   "tag": "enigme",
+   "answers": [
+    "02 01 00 00"
+   ],
+   "verify": {
+    "cmd": "python -c \"import struct; print(struct.pack('<I', 258).hex(' '))\"",
+    "expect": "02 01 00 00"
+   },
+   "id": "binaire-15"
   },
   {
-   "id": "binaire-9",
    "cat": "binaire",
    "level": 2,
-   "type": "qcm",
-   "q": "Que contient la première partie d'un Triangles ?",
-   "options": [
-    "La même chose qu'un PointSet : nombre de points puis points",
-    "Les triangles d'abord, suivis du nombre de triangles écrit sur 4 octets",
-    "Seulement le nombre de triangles, écrit sur 4 octets au début du binaire",
-    "Les indices des sommets de chaque triangle, 12 octets chacun"
-   ],
-   "why": "C'est pour ça que decode_triangles réutilise la fonction lire_points. La deuxième partie contient les triangles.",
-   "covers": [
-    "triangulator/domain/binary_codec.py::lire_points",
-    "triangulator/domain/binary_codec.py::decode_triangles"
-   ],
-   "src": "triangulator/domain/binary_codec.py:46",
+   "type": "saisie",
+   "q": "Que renvoie ~decode_point_set(struct.pack(\"<Iff\", 1, 0.5, 2.0))~ ? (écris le résultat comme Python l'affiche)",
+   "why": "Un compteur à 1, puis un point (0.5, 2.0). Le résultat est une liste d'un Point.",
+   "src": "triangulator/domain/binary_codec.py:27",
    "show": [
-    "triangulator/domain/binary_codec.py:44-57"
-   ]
+    "triangulator/domain/binary_codec.py:27-32"
+   ],
+   "tag": "enigme",
+   "answers": [
+    "[Point(x=0.5, y=2.0)]"
+   ],
+   "verify": {
+    "cmd": "python -c \"import struct; from triangulator.domain.binary_codec import decode_point_set as d; print(d(struct.pack('<Iff', 1, 0.5, 2.0)))\"",
+    "expect": "[Point(x=0.5, y=2.0)]"
+   },
+   "id": "binaire-17"
   },
   {
-   "id": "binaire-10",
-   "cat": "binaire",
-   "level": 2,
-   "type": "qcm",
-   "q": "À quoi servent les indices de la deuxième partie d'un Triangles ?",
-   "options": [
-    "Ils désignent la position des sommets dans la première partie (les points)",
-    "Ils donnent l'aire de chaque triangle, arrondie à l'entier inférieur",
-    "Ils donnent le nombre de points que contient chaque triangle formé",
-    "Ils sont ignorés par le décodage : seuls les points comptent vraiment"
-   ],
-   "why": "Le triangle (0, 1, 2) veut dire : le point n°0, le point n°1 et le point n°2 de la liste.",
-   "src": "triangulator/domain/triangle.py:1",
-   "covers": [
-    "triangulator/domain/point.py",
-    "triangulator/domain/triangle.py"
-   ],
-   "show": [
-    "triangulator/domain/triangle.py:1-12"
-   ]
-  },
-  {
-   "id": "binaire-11",
-   "cat": "binaire",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que représente ~b\"\\x01\\x00\"~ dans les tests ?",
-   "options": [
-    "2 octets : trop court, il en faut 4 pour le compteur",
-    "4 octets : le nombre de points vaut 1, mais aucun point ne suit derrière",
-    "Un point (1, 0) écrit sur 2 octets, un par coordonnée",
-    "Une chaîne de 2 caractères, impossible à décoder en nombre"
-   ],
-   "why": "~b\"...\"~ est un littéral de bytes. ~\\x01~ est l'octet de valeur 1. Il n'y en a que 2, donc le décodage doit refuser.",
-   "src": "triangulator/domain/point.py:1",
-   "covers": [
-    "triangulator/domain/point.py"
-   ],
-   "show": [
-    "triangulator/domain/point.py:1-12"
-   ]
-  },
-  {
-   "id": "binaire-12",
    "cat": "binaire",
    "level": 1,
-   "type": "qcm",
-   "q": "Quel est l'équivalent Java de ~struct~ ?",
-   "options": [
-    "ByteBuffer (putInt, putFloat, getInt…)",
-    "StringBuilder (append, insert, toString…)",
-    "ArrayList (add, get, remove, size, contains…)",
-    "Optional (of, orElse, ifPresent, isEmpty…)"
-   ],
-   "why": "Dans les deux cas on lit et on écrit des nombres sous forme d'octets, avec un ordre d'octets à choisir.",
-   "src": "triangulator/domain/binary_codec.py:3",
+   "type": "ordre",
+   "q": "Remets dans l'ordre le contenu d'un Triangles.",
+   "why": "Un Triangles commence exactement comme un PointSet, puis ajoute les triangles. Tu peux le voir octet par octet dans la Fiche.",
+   "src": "triangulator/domain/binary_codec.py:60",
    "show": [
-    "triangulator/domain/binary_codec.py:3-14"
-   ]
+    "triangulator/domain/binary_codec.py:60-65"
+   ],
+   "items": [
+    "Nombre de points (4 octets)",
+    "Les points : x puis y (8 octets chacun)",
+    "Nombre de triangles (4 octets)",
+    "Les triangles : 3 indices (12 octets chacun)"
+   ],
+   "id": "binaire-18"
   },
   {
    "id": "codec-1",
@@ -758,59 +448,13 @@
    ]
   },
   {
-   "id": "codec-2",
-   "cat": "codec",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que renvoie ~lire_points~ ?",
-   "options": [
-    "Les points, et la position où ils se terminent",
-    "Seulement le nombre de points lus au début des octets",
-    "Un booléen qui dit si les octets sont un PointSet valide",
-    "Les octets qui restent à lire une fois que tous les points ont été lus"
-   ],
-   "why": "La position de fin sert à decode_point_set (pour détecter les octets en trop) et à decode_triangles (pour savoir où commencent les triangles).",
-   "src": "triangulator/domain/binary_codec.py:10",
-   "covers": [
-    "triangulator/domain/binary_codec.py::lire_points",
-    "triangulator/domain/binary_codec.py::decode_point_set",
-    "triangulator/domain/binary_codec.py::decode_triangles"
-   ],
-   "show": [
-    "triangulator/domain/binary_codec.py:10-24",
-    "triangulator/domain/binary_codec.py:28-31"
-   ]
-  },
-  {
-   "id": "codec-3",
-   "cat": "codec",
-   "level": 2,
-   "type": "qcm",
-   "q": "Pourquoi ~decode_point_set~ refuse-t-il les octets en trop ?",
-   "options": [
-    "Un binaire qui ne correspond pas à ce qu'il annonce est suspect : choix du projet",
-    "Python interdit de passer plus d'octets que la taille attendue à struct",
-    "struct plante toujours avec une erreur quand il reste des octets non lus",
-    "Les octets en trop sont toujours le signe d'une attaque sur le réseau"
-   ],
-   "why": "On aurait pu les ignorer. On a choisi d'être strict, et deux tests le vérifient (PointSet et Triangles).",
-   "src": "triangulator/domain/binary_codec.py:27",
-   "covers": [
-    "triangulator/domain/binary_codec.py::decode_point_set"
-   ],
-   "show": [
-    "triangulator/domain/binary_codec.py:27-32",
-    "triangulator/application/service/triangulation_service.py:23-26"
-   ]
-  },
-  {
    "id": "codec-4",
    "cat": "codec",
    "level": 3,
    "type": "qcm",
    "q": "Pourquoi ~encode_point_set~ finit-il par ~b\"\".join(morceaux)~ ?",
    "options": [
-    "Avec +, tout est recopié à chaque ajout ; join est plus rapide",
+    "Avec +, tout est recopié à chaque ajout, alors que join assemble tout en une fois",
     "Il compresse les morceaux pour que la réponse prenne moins de place",
     "Il trie les morceaux d'octets avant de les envoyer au client",
     "Il vérifie que chaque morceau fait bien 8 octets avant de les coller"
@@ -826,115 +470,112 @@
    ]
   },
   {
-   "id": "codec-5",
-   "cat": "codec",
-   "level": 3,
-   "type": "qcm",
-   "q": "À quoi correspond ~debut + 4 + nombre * 12~ dans ~decode_triangles~ ?",
-   "options": [
-    "La taille attendue : fin des points + 4 + 12 par triangle",
-    "Le nombre de triangles que contient la deuxième partie du binaire",
-    "L'indice du dernier triangle dans la liste des triangles décodés",
-    "La position du premier point dans la première partie du binaire"
-   ],
-   "why": "On compare avec ~len(data)~ : si ça ne correspond pas exactement, il manque des octets ou il y en a en trop.",
-   "src": "triangulator/domain/binary_codec.py:44",
-   "covers": [
-    "triangulator/domain/binary_codec.py::decode_triangles",
-    "triangulator/domain/point.py",
-    "triangulator/domain/triangle.py"
-   ],
-   "show": [
-    "triangulator/domain/binary_codec.py:44-57"
-   ]
-  },
-  {
-   "id": "codec-6",
    "cat": "codec",
    "level": 2,
-   "type": "qcm",
-   "q": "Quelle exception lève le codec quand les octets sont invalides ?",
-   "options": [
-    "InvalidBinaryFormatError",
-    "PointSetNotFoundError",
-    "PointSetManagerUnavailableError",
-    "TriangulationError"
-   ],
-   "why": "Le service l'attrape et la transforme en TriangulationError, qui donne une réponse 500 au client.",
-   "src": "triangulator/domain/exceptions.py:4",
-   "covers": [
-    "triangulator/domain/exceptions.py::InvalidBinaryFormatError",
-    "triangulator/domain/exceptions.py::TriangulationError"
-   ],
+   "type": "trou",
+   "q": "Complète la lecture du nombre de points et de la fin des points.",
+   "why": "Le compteur est un entier positif de 4 octets (~<I~). Chaque point fait 8 octets (x et y, 4 octets chacun), donc ~fin = 4 + nombre * 8~.",
+   "src": "triangulator/domain/binary_codec.py:14",
    "show": [
-    "triangulator/domain/exceptions.py:4-5",
-    "triangulator/application/service/triangulation_service.py:24-27"
-   ]
+    "triangulator/domain/binary_codec.py:10-20"
+   ],
+   "code": "nombre = struct.unpack_from(\"___1___\", data, 0)[0]\nfin = 4 + nombre * ___2___",
+   "blanks": [
+    {
+     "options": [
+      "<I",
+      "<ff",
+      "<III",
+      "<f"
+     ]
+    },
+    {
+     "options": [
+      "8",
+      "4",
+      "12",
+      "16"
+     ]
+    }
+   ],
+   "id": "codec-9"
   },
   {
-   "id": "codec-7",
-   "cat": "codec",
-   "level": 1,
-   "type": "qcm",
-   "q": "Que donne ~encode_point_set([])~ ?",
-   "options": [
-    "4 octets valant 0 : un PointSet valide qui se relit en liste vide",
-    "Une erreur : il est impossible d'encoder un PointSet qui n'a aucun point",
-    "0 octet : une liste vide s'encode en rien du tout, ni compteur ni points",
-    "1 octet valant 0, car il n'y a aucun point à écrire après le compteur"
-   ],
-   "why": "Un PointSet vide n'est pas invalide. C'est un des cas du plan : « un PointSet vide ne doit pas planter ».",
-   "src": "triangulator/domain/binary_codec.py:35",
-   "covers": [
-    "triangulator/domain/binary_codec.py::encode_point_set",
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/domain/binary_codec.py:35-41",
-    "triangulator/domain/binary_codec.py:61-64"
-   ]
-  },
-  {
-   "id": "codec-8",
    "cat": "codec",
    "level": 2,
-   "type": "vf",
-   "q": "Le codec considère un PointSet vide comme invalide.",
-   "truth": false,
-   "why": "Faux : 0 point est un cas valide (il y a juste 4 octets avec la valeur 0).",
-   "covers": [
-    "triangulator/domain/point.py"
+   "type": "trou",
+   "q": "Complète encode_triangles : quels formats pour le compteur et pour un triangle ?",
+   "why": "On écrit d'abord les points (comme un PointSet), puis le nombre de triangles (~<I~), puis 3 indices par triangle (~<III~).",
+   "src": "triangulator/domain/binary_codec.py:60",
+   "show": [
+    "triangulator/domain/binary_codec.py:60-65"
    ],
+   "code": "morceaux = [encode_point_set(points), struct.pack(\"___1___\", len(triangles))]\nfor triangle in triangles:\n    morceaux.append(struct.pack(\"___2___\", triangle.a, triangle.b, triangle.c))",
+   "blanks": [
+    {
+     "options": [
+      "<I",
+      "<III",
+      "<ff",
+      "<f"
+     ]
+    },
+    {
+     "options": [
+      "<III",
+      "<I",
+      "<ff",
+      "<fff"
+     ]
+    }
+   ],
+   "covers": [
+    "triangulator/domain/binary_codec.py::encode_triangles"
+   ],
+   "id": "codec-11"
+  },
+  {
+   "cat": "codec",
+   "level": 2,
+   "type": "trou",
+   "q": "Complète la vérification des octets en trop dans decode_point_set.",
+   "why": "~fin~ est la position où les points se terminent. Si elle n'est pas égale à la taille des données, il reste des octets : on refuse.",
    "src": "triangulator/domain/binary_codec.py:27",
    "show": [
-    "triangulator/domain/binary_codec.py:27-32",
-    "triangulator/domain/binary_codec.py:35-41"
-   ]
+    "triangulator/domain/binary_codec.py:27-32"
+   ],
+   "code": "points, fin = lire_points(data)\nif fin ___1___ len(data):\n    raise InvalidBinaryFormatError(\"il y a des bytes en trop\")\nreturn points",
+   "blanks": [
+    {
+     "options": [
+      "!=",
+      "==",
+      "<",
+      ">"
+     ]
+    }
+   ],
+   "id": "codec-12"
   },
   {
-   "id": "algo-1",
-   "cat": "algo",
-   "level": 1,
-   "type": "qcm",
-   "q": "Quelle est la toute première étape de ~triangulate~ ?",
-   "options": [
-    "Retirer les doublons : on garde le premier de chaque",
-    "Trier les points de gauche à droite sur leur coordonnée x",
-    "Calculer le produit vectoriel de chaque paire de points voisins",
-    "Chercher les 3 points qui forment le plus grand triangle"
-   ],
-   "why": "Un doublon garde son indice dans la liste d'origine, mais n'est jamais utilisé dans un triangle.",
-   "src": "triangulator/domain/triangulation_algorithm.py:15",
-   "covers": [
-    "triangulator/application/service/triangulation_service.py::TriangulationService.triangulate",
-    "triangulator/domain/point.py",
-    "triangulator/domain/triangle.py",
-    "triangulator/domain/triangulation_algorithm.py::triangulate"
-   ],
+   "cat": "codec",
+   "level": 2,
+   "type": "saisie",
+   "q": "Un binaire annonce 3 points (~03 00 00 00~) mais ne contient que 8 octets de points. Quelle exception est levée ? (son nom)",
+   "why": "~lire_points~ vérifie la taille avant la boucle : il faut 4 + 3 × 8 = 28 octets, il n'y en a que 12.",
+   "src": "triangulator/domain/binary_codec.py:17",
    "show": [
-    "triangulator/domain/triangulation_algorithm.py:15-39",
-    "triangulator/application/service/triangulation_service.py:27-30"
-   ]
+    "triangulator/domain/binary_codec.py:10-20"
+   ],
+   "tag": "enigme",
+   "answers": [
+    "InvalidBinaryFormatError"
+   ],
+   "verify": {
+    "cmd": "python - <<'EOF'\nimport struct\nfrom triangulator.domain.binary_codec import decode_point_set\ntry:\n    decode_point_set(struct.pack('<Iff', 3, 1.0, 2.0))\nexcept Exception as e:\n    print(type(e).__name__)\nEOF",
+    "expect": "InvalidBinaryFormatError"
+   },
+   "id": "codec-14"
   },
   {
    "id": "algo-2",
@@ -980,25 +621,6 @@
    ]
   },
   {
-   "id": "algo-4",
-   "cat": "algo",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que représentent ~bas~ et ~haut~ ?",
-   "options": [
-    "Les contours bas et haut des points traités, en indices",
-    "Les coordonnées minimales et maximales des points traités",
-    "Deux listes de triangles : ceux du bas et ceux du haut",
-    "Les points situés tout en bas et tout en haut de l'écran de l'utilisateur"
-   ],
-   "why": "Voir le Labo : la pile du bas est la ligne continue bleue, celle du haut la ligne pointillée orange.",
-   "src": "triangulator/domain/triangulation_algorithm.py:29",
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:15-39",
-    "triangulator/application/service/triangulation_service.py:27-30"
-   ]
-  },
-  {
    "id": "algo-5",
    "cat": "algo",
    "level": 2,
@@ -1022,97 +644,6 @@
    ]
   },
   {
-   "id": "algo-6",
-   "cat": "algo",
-   "level": 3,
-   "type": "qcm",
-   "q": "Pourquoi les conditions utilisent-elles ~< 0~ et ~> 0~ (strict) et pas ~<=~ ou ~>=~ ?",
-   "options": [
-    "Pour ne jamais créer de triangle plat avec 3 points alignés",
-    "Pour que les doublons soient gardés dans le contour de la pile",
-    "Parce que Python ne permet pas d'utiliser <= avec des décimaux",
-    "Pour que l'algorithme aille plus vite en évitant un test"
-   ],
-   "why": "Un test casse volontairement cette condition pour vérifier : « points alignés = liste vide ».",
-   "src": "triangulator/domain/triangle.py:1",
-   "covers": [
-    "triangulator/domain/triangle.py"
-   ],
-   "show": [
-    "triangulator/domain/triangle.py:1-12"
-   ]
-  },
-  {
-   "id": "algo-7",
-   "cat": "algo",
-   "level": 3,
-   "type": "qcm",
-   "q": "Que fait ~bas.pop()~ juste après la création d'un triangle ?",
-   "options": [
-    "Il retire le dernier point de la pile : l'arête est recouverte",
-    "Il supprime de la liste le triangle qu'on vient tout juste de créer",
-    "Il vide entièrement la pile du bas pour repartir d'un contour vide",
-    "Il retire le point p du tableau de points pour ne pas le réutiliser"
-   ],
-   "why": "Une arête qui a déjà son triangle n'est plus sur le contour. On continue de retirer tant que le nouveau point voit encore l'arête suivante.",
-   "src": "triangulator/domain/point.py:1",
-   "covers": [
-    "triangulator/domain/point.py",
-    "triangulator/domain/triangle.py"
-   ],
-   "show": [
-    "triangulator/domain/point.py:1-12"
-   ]
-  },
-  {
-   "id": "algo-8",
-   "cat": "algo",
-   "level": 1,
-   "type": "qcm",
-   "q": "Que renvoie ~triangulate~ pour 2 points ?",
-   "options": [
-    "Une liste vide (pas d'erreur)",
-    "Une erreur InvalidBinaryFormatError",
-    "Un triangle plat de surface nulle",
-    "La valeur None, comme pour un échec"
-   ],
-   "why": "Moins de 3 points : aucun triangle possible. On a choisi de ne pas lever d'erreur, car le PointSet n'est pas invalide.",
-   "src": "triangulator/domain/triangulation_algorithm.py:15",
-   "covers": [
-    "triangulator/application/service/triangulation_service.py::TriangulationService.triangulate",
-    "triangulator/domain/triangle.py",
-    "triangulator/domain/triangulation_algorithm.py::triangulate",
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:15-39",
-    "triangulator/application/service/triangulation_service.py:27-30"
-   ]
-  },
-  {
-   "id": "algo-9",
-   "cat": "algo",
-   "level": 1,
-   "type": "qcm",
-   "q": "Et pour des points tous alignés ?",
-   "options": [
-    "Une liste vide",
-    "Une erreur",
-    "Un triangle plat par paire de points",
-    "Un seul triangle"
-   ],
-   "why": "Le produit vectoriel vaut toujours 0 : jamais < 0 ni > 0, donc aucun triangle n'est créé.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
-   "covers": [
-    "triangulator/domain/triangle.py",
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
-    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
-   ]
-  },
-  {
    "id": "algo-10",
    "cat": "algo",
    "level": 2,
@@ -1131,27 +662,6 @@
     "cmd": "python -c \"from triangulator.domain.triangulation_algorithm import triangulate as t; from triangulator.domain.point import Point as P; print(len(t([P(float(x),float(y)) for x in range(3) for y in range(3)])))\"",
     "expect": "8"
    }
-  },
-  {
-   "id": "algo-11",
-   "cat": "algo",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que donne la formule 2n − 2 − b ?",
-   "options": [
-    "Le nombre de triangles de n points dont b sur le bord",
-    "Le nombre d'arêtes d'une triangulation de n points, dont b sont sur le bord de l'enveloppe",
-    "L'aire d'un polygone dont on connaît n sommets et b côtés",
-    "Le nombre d'indices qu'il y a dans un Triangles de n points"
-   ],
-   "why": "Elle sert dans les tests : un carré (n=4, b=4) donne 2 triangles, un carré avec un centre (n=5, b=4) donne 4.",
-   "src": "tests/domain/test_triangulation_algorithm.py:99",
-   "show": [
-    "tests/domain/test_triangulation_algorithm.py:90-101"
-   ],
-   "allow": [
-    "similar"
-   ]
   },
   {
    "id": "algo-12",
@@ -1173,1030 +683,13 @@
    ]
   },
   {
-   "id": "algo-13",
-   "cat": "algo",
-   "level": 3,
-   "type": "qcm",
-   "q": "Les indices des triangles renvoyés se rapportent à quelle liste ?",
-   "options": [
-    "À la liste d'origine, doublons compris : un doublon garde son indice",
-    "À une liste triée par x : les indices changent donc avec le tri des points",
-    "À une nouvelle liste sans doublons, construite avant le tri des points",
-    "À la liste des aires de triangles, une par triangle calculé"
-   ],
-   "why": "C'est important : la réponse binaire contient la liste de points d'origine, donc les indices doivent s'y rapporter.",
-   "src": "triangulator/domain/triangulation_algorithm.py:23",
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:15-39",
-    "triangulator/application/service/triangulation_service.py:27-30"
-   ]
-  },
-  {
-   "id": "algo-14",
-   "cat": "algo",
-   "level": 3,
-   "type": "qcm",
-   "q": "Pourquoi l'algorithme est-il rapide ?",
-   "options": [
-    "Après le tri, chaque point entre et sort des piles au plus une fois",
-    "Il utilise numpy pour calculer tous les produits vectoriels d'un coup",
-    "Il ignore la plupart des points : seuls ceux du contour sont traités",
-    "Il découpe les points en paquets traités sur plusieurs cœurs"
-   ],
-   "why": "100 000 points se triangulent en moins d'une seconde. Le tri est la partie la plus coûteuse.",
-   "src": "triangulator/domain/point.py:1",
-   "covers": [
-    "triangulator/domain/point.py"
-   ],
-   "show": [
-    "triangulator/domain/point.py:1-12"
-   ]
-  },
-  {
-   "id": "algo-15",
-   "cat": "algo",
-   "level": 3,
-   "type": "qcm",
-   "q": "Pourquoi avoir remplacé la première version de l'algorithme ?",
-   "options": [
-    "Trop compliquée à expliquer et lente sur de grandes grilles",
-    "Elle donnait des triangles faux dès que deux points étaient alignés",
-    "Elle utilisait une bibliothèque non autorisée par l'énoncé du TP",
-    "Elle ne passait plus ruff après l'ajout des docstrings partout"
-   ],
-   "why": "Cela fait partie de l'histoire du projet : la version à deux piles est plus courte, plus rapide et plus facile à présenter.",
-   "src": "triangulator/domain/triangulation_algorithm.py:15",
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:15-39",
-    "triangulator/application/service/triangulation_service.py:27-30"
-   ]
-  },
-  {
-   "id": "api-1",
-   "cat": "api",
-   "level": 1,
-   "type": "qcm",
-   "q": "Quelle est la route du Triangulator ?",
-   "options": [
-    "GET /triangulation/{pointSetId}",
-    "POST /triangulation/{pointSetId}",
-    "GET /pointset/{pointSetId}",
-    "POST /pointset/{pointSetId}"
-   ],
-   "why": "~/pointset/{id}~ est la route du PointSetManager, que le client du Triangulator appelle.",
-   "src": "api/point_set_manager.yml:1",
-   "covers": [
-    "route:POST /pointset",
-    "route:GET /pointset/{pointSetId}",
-    "route:GET /triangulation/{pointSetId}"
-   ],
-   "show": [
-    "api/point_set_manager.yml:1-9"
-   ],
-   "allow": [
-    "similar"
-   ]
-  },
-  {
-   "id": "api-2",
-   "cat": "api",
-   "level": 1,
-   "type": "qcm",
-   "q": "Un id qui n'est pas un UUID : quelle réponse ?",
-   "options": [
-    "400, code INVALID_POINT_SET_ID",
-    "404, code POINT_SET_NOT_FOUND",
-    "500, code TRIANGULATION_FAILED",
-    "503, code POINT_SET_MANAGER_UNAVAILABLE"
-   ],
-   "why": "Le controller vérifie avec ~uuid.UUID(...)~ avant d'appeler le service. C'est pourquoi le service n'est pas appelé dans ce test.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:27",
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:24-40"
-   ]
-  },
-  {
-   "id": "api-3",
-   "cat": "api",
-   "level": 1,
-   "type": "qcm",
-   "q": "Le PointSetManager répond 404. Que répond le Triangulator ?",
-   "options": [
-    "404, code POINT_SET_NOT_FOUND",
-    "400, code INVALID_POINT_SET_ID",
-    "500, code TRIANGULATION_FAILED",
-    "503, code POINT_SET_MANAGER_UNAVAILABLE"
-   ],
-   "why": "Le client HTTP transforme le 404 en PointSetNotFoundError, puis le controller en réponse 404.",
-   "covers": [
-    "triangulator/domain/exceptions.py::PointSetNotFoundError"
-   ],
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:33",
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:24-40"
-   ]
-  },
-  {
-   "id": "api-4",
-   "cat": "api",
-   "level": 1,
-   "type": "qcm",
-   "q": "Le PointSetManager est éteint. Que répond le Triangulator ?",
-   "options": [
-    "503, code POINT_SET_MANAGER_UNAVAILABLE",
-    "404, code POINT_SET_NOT_FOUND",
-    "500, code TRIANGULATION_FAILED",
-    "400, code INVALID_POINT_SET_ID"
-   ],
-   "why": "La connexion refusée donne une URLError, que le client transforme en PointSetManagerUnavailableError. Le plan se trompait en disant 404.",
-   "covers": [
-    "triangulator/domain/exceptions.py::PointSetManagerUnavailableError"
-   ],
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:35",
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:24-40"
-   ]
-  },
-  {
-   "id": "api-5",
-   "cat": "api",
-   "level": 1,
-   "type": "qcm",
-   "q": "Le PointSetManager répond lui-même une erreur 500 ou 503. Que répond le Triangulator ?",
-   "options": [
-    "503, code POINT_SET_MANAGER_UNAVAILABLE",
-    "500, code TRIANGULATION_FAILED",
-    "404, code POINT_SET_NOT_FOUND",
-    "400, code INVALID_POINT_SET_ID"
-   ],
-   "why": "Dans le client : ~if error.code == 404~ donne « introuvable », sinon c'est PointSetManagerUnavailableError.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
-   "covers": [
-    "triangulator/domain/exceptions.py::PointSetManagerUnavailableError",
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
-    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
-   ]
-  },
-  {
-   "id": "api-6",
-   "cat": "api",
-   "level": 2,
-   "type": "qcm",
-   "q": "Le PointSetManager répond 200 mais avec des octets invalides. Que répond le Triangulator ?",
-   "options": [
-    "500, code TRIANGULATION_FAILED",
-    "503, code POINT_SET_MANAGER_UNAVAILABLE",
-    "400, code INVALID_POINT_SET_ID",
-    "404, code POINT_SET_NOT_FOUND"
-   ],
-   "why": "Décision du projet : le yml ne prévoit pas de cas plus précis. Le service transforme InvalidBinaryFormatError en TriangulationError.",
-   "covers": [
-    "triangulator/domain/exceptions.py::InvalidBinaryFormatError",
-    "triangulator/domain/exceptions.py::TriangulationError"
-   ],
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:37",
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:24-40"
-   ]
-  },
-  {
-   "id": "api-7",
-   "cat": "api",
-   "level": 1,
-   "type": "qcm",
-   "q": "Que renvoie le cas normal ?",
-   "options": [
-    "200 avec les Triangles en binaire (application/octet-stream)",
-    "200 avec un JSON qui contient les points et les triangles",
-    "201 avec l'identifiant de la triangulation qui vient d'être créée",
-    "204 sans contenu, les triangles étant enregistrés côté serveur"
-   ],
-   "why": "Le test du controller vérifie le code, le type de contenu et les octets.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:40",
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:24-40"
-   ]
-  },
-  {
-   "id": "api-8",
-   "cat": "api",
-   "level": 1,
-   "type": "qcm",
-   "q": "Quelle forme ont les réponses d'erreur ?",
-   "options": [
-    "Un JSON avec deux champs : code et message",
-    "Un texte brut qui contient seulement le message d'erreur",
-    "Une page HTML générée par Flask pour décrire l'erreur",
-    "Un binaire qui contient le code d'erreur sur 4 octets"
-   ],
-   "why": "C'est la forme du schéma Error dans les deux yml. Le helper ~erreur(status, code, message)~ du controller la construit.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
-   "covers": [
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
-    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
-   ]
-  },
-  {
-   "id": "api-9",
-   "cat": "api",
-   "level": 3,
-   "type": "qcm",
-   "q": "Pourquoi ~except HTTPError~ est-il écrit avant ~except URLError~ ?",
-   "options": [
-    "HTTPError est une sorte de URLError : sinon elle ne serait jamais atteinte",
-    "URLError est plus précise que HTTPError : elle doit donc passer en dernier dans la liste des except",
-    "Python exige de classer les except dans l'ordre alphabétique des noms d'erreurs",
-    "Les deux sont identiques : l'ordre des except n'a aucun effet sur le résultat"
-   ],
-   "why": "Python teste les ~except~ dans l'ordre. Il faut mettre le cas le plus précis avant le plus général.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:25",
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:19-30",
-    "triangulator/application/service/triangulation_service.py:20-23"
-   ]
-  },
-  {
-   "id": "api-10",
-   "cat": "api",
-   "level": 1,
-   "type": "qcm",
-   "q": "Quelle URL le client appelle-t-il ?",
-   "options": [
-    "{base_url}/pointset/{id}",
-    "{base_url}/triangulation/{id}",
-    "{base_url}/{id}",
-    "{base_url}/points"
-   ],
-   "why": "Le test du client vérifie cette URL avec ~assert_called_once_with~.",
-   "src": "api/point_set_manager.yml:1",
-   "covers": [
-    "route:POST /pointset",
-    "route:GET /pointset/{pointSetId}",
-    "route:GET /triangulation/{pointSetId}"
-   ],
-   "show": [
-    "api/point_set_manager.yml:1-9"
-   ]
-  },
-  {
-   "id": "api-11",
-   "cat": "api",
-   "level": 2,
-   "type": "qcm",
-   "q": "Combien de temps le client attend-il le PointSetManager au maximum ?",
-   "options": [
-    "5 secondes (~timeout=5~), puis réponse 503",
-    "30 secondes (~timeout=30~), puis réponse 500",
-    "1 seconde (~timeout=1~), puis réponse 404",
-    "Aucune limite : le client attend la réponse sans fin"
-   ],
-   "why": "Un TimeoutError est traité comme une indisponibilité. Sans timeout, un PointSetManager lent bloquerait le Triangulator.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:23",
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:19-30",
-    "triangulator/application/service/triangulation_service.py:20-23"
-   ]
-  },
-  {
-   "id": "api-12",
-   "cat": "api",
-   "level": 3,
-   "type": "qcm",
-   "q": "Que signifie ~raise TriangulationError(...) from error~ ?",
-   "options": [
-    "On garde l'erreur d'origine comme cause de la nouvelle erreur (comme en Java)",
-    "On remplace l'erreur d'origine : elle est perdue et n'apparaît plus dans les messages d'erreur",
-    "On relance l'erreur d'origine sans rien changer à son type ni à son message",
-    "On convertit l'erreur en avertissement : le programme continue sans s'arrêter"
-   ],
-   "why": "Dans les messages d'erreur de Python, on voit ainsi les deux : l'erreur qu'on a levée et celle qui l'a provoquée.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
-   "covers": [
-    "triangulator/domain/exceptions.py::TriangulationError",
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
-    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
-   ]
-  },
-  {
-   "id": "tests-1",
-   "cat": "tests",
-   "level": 1,
-   "type": "qcm",
-   "q": "Comment pytest reconnaît-il un test ?",
-   "options": [
-    "Une fonction nommée test_…, dans un fichier test_*.py",
-    "Une fonction portant l'annotation @Test, comme dans JUnit, dans n'importe quel fichier",
-    "Une classe qui hérite de TestCase, rangée dans le dossier tests/",
-    "Un fichier du dossier tests/, quel que soit le nom de ses fonctions"
-   ],
-   "why": "Pas d'annotation ni de classe. C'est aussi pour ça que ~aire_totale~ n'est pas un test : son nom ne commence pas par test_.",
-   "src": "tests/domain/test_binary_codec.py:19",
-   "show": [
-    "tests/domain/test_binary_codec.py:19-29"
-   ]
-  },
-  {
-   "id": "tests-2",
-   "cat": "tests",
-   "level": 1,
-   "type": "qcm",
-   "q": "~pytest.raises(X)~ équivaut à quoi en JUnit ?",
-   "options": [
-    "assertThrows(X.class, …)",
-    "assertTimeoutPreemptively(…)",
-    "assertNotEquals(X, …)",
-    "assertDoesNotThrow(…)"
-   ],
-   "why": "Le bloc indenté sous le ~with~ doit lever l'exception X, sinon le test échoue.",
-   "src": "tests/domain/test_binary_codec.py:60",
-   "show": [
-    "tests/domain/test_binary_codec.py:58-62"
-   ]
-  },
-  {
-   "id": "tests-3",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait ~MagicMock()~ ?",
-   "options": [
-    "Un faux objet acceptant tous les appels (mock() de Mockito)",
-    "Il lance un vrai serveur Flask de test sur un port aléatoire",
-    "Il génère automatiquement les tests à partir des docstrings",
-    "Il mesure la couverture de code d'une seule fonction pendant l'exécution d'un test"
-   ],
-   "why": "~return_value~ = thenReturn, ~side_effect~ = thenThrow, ~assert_called_once_with~ = verify.",
-   "src": "tests/application/service/test_triangulation_service.py:25",
-   "show": [
-    "tests/application/service/test_triangulation_service.py:21-34"
-   ]
-  },
-  {
-   "id": "tests-4",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "À quoi sert ~client.get_point_set.side_effect = PointSetNotFoundError()~ ?",
-   "options": [
-    "Le faux client lèvera cette erreur à l'appel (comme thenThrow)",
-    "Le faux client renverra cette erreur comme valeur de retour (comme thenReturn)",
-    "Le faux client supprimera la méthode get_point_set de sa classe",
-    "Le faux client comptera combien de fois l'erreur a été levée"
-   ],
-   "why": "Ça permet de tester le cas « introuvable » sans aucun PointSetManager.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:19",
-   "covers": [
-    "triangulator/domain/exceptions.py::PointSetNotFoundError",
-    "triangulator/infrastructure/client/point_set_manager_client.py::PointSetManagerClient.get_point_set",
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:19-30",
-    "triangulator/application/service/triangulation_service.py:20-23"
-   ]
-  },
-  {
-   "id": "tests-5",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "À quoi sert ~create_app(service).test_client()~ ?",
-   "options": [
-    "Un faux navigateur : requêtes sans serveur, comme avec MockMvc",
-    "Un vrai navigateur piloté par le test sur le port 8000",
-    "Un client HTTP qui appelle le PointSetManager en vrai",
-    "Un outil qui enregistre les requêtes pour les rejouer plus tard"
-   ],
-   "why": "On lit ensuite ~response.status_code~, ~response.data~ et ~response.get_json()~.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:19",
-   "covers": [
-    "triangulator/infrastructure/controller/triangulation_controller.py::create_app"
-   ],
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:19-42",
-    "triangulator/main.py:17-20"
-   ]
-  },
-  {
-   "id": "tests-6",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "À quoi sert ~monkeypatch~ dans les tests du client ?",
-   "options": [
-    "À remplacer urlopen par un faux, sans toucher au réseau",
-    "À corriger à la volée une erreur trouvée pendant le test",
-    "À changer les constantes du module testé, puis à les rétablir",
-    "À lancer plusieurs tests en parallèle sans qu'ils se gênent"
-   ],
-   "why": "À la fin du test, la vraie fonction est remise toute seule. C'est une fixture : on l'écrit dans les paramètres du test et pytest la fournit.",
-   "src": "tests/infrastructure/client/test_point_set_manager_client.py:27",
-   "show": [
-    "tests/infrastructure/client/test_point_set_manager_client.py:21-34"
-   ]
-  },
-  {
-   "id": "tests-7",
-   "cat": "tests",
-   "level": 3,
-   "type": "qcm",
-   "q": "Pourquoi tester le codec avec des octets écrits à la main ET avec un aller-retour ?",
-   "options": [
-    "À la main : le format. Aller-retour : encode et decode cohérents",
-    "À la main, on teste les gros PointSet ; en aller-retour, les petits",
-    "L'un teste l'encodage, l'autre le décodage : les deux sont totalement indépendants",
-    "Le coverage exige deux tests différents pour chaque fonction du codec"
-   ],
-   "why": "Avec seulement l'aller-retour, un encode et un decode faux de la même façon passeraient quand même.",
-   "src": "tests/domain/test_binary_codec.py:41",
-   "show": [
-    "tests/domain/test_binary_codec.py:41-48"
-   ]
-  },
-  {
-   "id": "tests-8",
-   "cat": "tests",
-   "level": 3,
-   "type": "qcm",
-   "q": "Pourquoi ne teste-t-on pas les triangles exacts d'un carré ?",
-   "options": [
-    "Deux réponses justes (2 diagonales) : on vérifie nombre et aire",
-    "Le résultat de triangulate change à chaque appel : il dépend d'un tirage aléatoire",
-    "Un Triangle ne peut pas être comparé : il n'a pas d'égalité",
-    "Calculer la bonne réponse à la main est impossible avec 4 points"
-   ],
-   "why": "Tester les triangles exacts figerait l'implémentation : le test casserait en changeant d'algo, même avec un résultat correct.",
-   "src": "triangulator/domain/triangle.py:9",
-   "covers": [
-    "triangulator/domain/triangle.py::Triangle"
-   ],
-   "show": [
-    "triangulator/domain/triangle.py:9-14",
-    "triangulator/domain/binary_codec.py:1-3"
-   ]
-  },
-  {
-   "id": "tests-9",
-   "cat": "tests",
-   "level": 3,
-   "type": "qcm",
-   "q": "Pourquoi vérifier l'aire totale (4.0 pour la grille 3×3) ?",
-   "options": [
-    "Aire totale = aire du carré 2×2 : ni trou ni chevauchement",
-    "Elle prouve que les 9 points ont tous été utilisés dans les triangles",
-    "Elle compte le nombre de triangles sans avoir à les énumérer",
-    "Elle est stockée dans le binaire et doit être relue par le client"
-   ],
-   "why": "Avec le bon nombre de triangles, c'est une vérification forte que la triangulation recouvre exactement la forme.",
-   "src": "tests/domain/test_triangulation_algorithm.py:51",
-   "show": [
-    "tests/domain/test_triangulation_algorithm.py:43-51"
-   ]
-  },
-  {
-   "id": "tests-10",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "Dans le test de l'id invalide, pourquoi ~service.triangulate.assert_not_called()~ ?",
-   "options": [
-    "Prouver que l'id est refusé AVANT d'appeler le service (verify never)",
-    "Compter combien de fois l'erreur 400 a été renvoyée pendant le test",
-    "Vérifier que le faux service n'a pas déjà servi dans un autre test",
-    "Remettre le faux service à zéro avant le test suivant du fichier"
-   ],
-   "why": "Sans ça, on saurait seulement que la réponse est 400, pas que le service n'a pas été sollicité pour rien.",
-   "src": "triangulator/domain/triangulation_algorithm.py:15",
-   "covers": [
-    "triangulator/application/service/triangulation_service.py::TriangulationService.triangulate",
-    "triangulator/domain/triangulation_algorithm.py::triangulate"
-   ],
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:15-39",
-    "triangulator/application/service/triangulation_service.py:27-30"
-   ]
-  },
-  {
-   "id": "tests-11",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait le test bout en bout ?",
-   "options": [
-    "Controller, service, codec, algo vrais : seul le client est faux",
-    "Le PointSetManager est lancé en vrai sur le port 5000 pendant tout le test",
-    "Seul le controller est vrai : le service est remplacé par un faux",
-    "Le test mesure la vitesse de la chaîne complète sur 100 000 points"
-   ],
-   "why": "Les autres tests isolent chaque couche. Celui-ci vérifie qu'elles marchent ensemble, ce que le README appelle le comportement bout en bout.",
-   "src": "tests/test_bout_en_bout.py:17",
-   "show": [
-    "tests/test_bout_en_bout.py:17-29"
-   ]
-  },
-  {
-   "id": "tests-12",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "Pourquoi le controller est-il testé avec un faux service ?",
-   "options": [
-    "Pour tester seulement le controller (codes HTTP, JSON)",
-    "Parce que le vrai service n'existe pas encore avant la fin du projet",
-    "Parce que Flask refuse de démarrer quand il a le vrai service",
-    "Pour que les tests s'exécutent plus vite, et pour rien d'autre"
-   ],
-   "why": "C'est ce que dit ton plan : on ne vérifie pas ce qui se passe « au milieu », on donne au service un résultat à renvoyer.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
-   "covers": [
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
-    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
-   ]
-  },
-  {
-   "id": "tests-13",
-   "cat": "tests",
-   "level": 1,
-   "type": "qcm",
-   "q": "Comment les tests de perf sont-ils exclus de ~make unit_test~ ?",
-   "options": [
-    "Marker @pytest.mark.perf et la commande -m \"not perf\"",
-    "Ils sont dans un dossier ignoré par la configuration de pytest",
-    "Ils ont un nom spécial que pytest ne collecte pas, sauf si on le lui demande",
-    "Ils sont désactivés par un @pytest.mark.skip dans le code"
-   ],
-   "why": "Le marker est déclaré dans pyproject.toml. ~make perf_test~ fait l'inverse avec ~-m perf~.",
-   "src": "Makefile:4",
-   "covers": [
-    "make:unit_test",
-    "make:perf_test"
-   ],
-   "show": [
-    "Makefile:2-12"
-   ]
-  },
-  {
-   "id": "tests-14",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que mesurent les 3 tests de perf ?",
-   "options": [
-    "Le temps d'encodage, de décodage et de triangulation sur 1 000 à 100 000 points",
-    "La mémoire maximale utilisée par le serveur Flask pendant 100 000 requêtes d'affilée",
-    "Le nombre de requêtes par seconde que le Triangulator peut traiter",
-    "La couverture de code obtenue avec les gros jeux de points"
-   ],
-   "why": "Limites : 1 s, 1 s et 10 s. Le but est de repérer un gros problème, pas de chasser les millisecondes.",
-   "src": "tests/perf/test_performance.py:55",
-   "show": [
-    "tests/perf/test_performance.py:55-65"
-   ],
-   "covers": [
-    "tests/perf/test_performance.py"
-   ]
-  },
-  {
-   "id": "tests-15",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "Pourquoi ~random.seed(42)~ dans les tests de perf ?",
-   "options": [
-    "Pour avoir exactement les mêmes points à chaque lancement",
-    "Pour obtenir des points différents à chaque lancement du test de perf",
-    "Pour accélérer la génération des points aléatoires",
-    "Pour chiffrer les points avant de les encoder"
-   ],
-   "why": "Sans seed, deux lancements ne mesureraient pas les mêmes données.",
-   "src": "tests/perf/test_performance.py:16",
-   "show": [
-    "tests/perf/test_performance.py:13-20"
-   ],
-   "covers": [
-    "tests/perf/test_performance.py"
-   ]
-  },
-  {
-   "id": "tests-16",
-   "cat": "tests",
-   "level": 3,
-   "type": "qcm",
-   "q": "Laquelle de ces phrases est vraie à propos de la couverture ?",
-   "options": [
-    "On peut couvrir 100 % du code avec des tests qui ne vérifient rien",
-    "Une couverture à 100 % prouve qu'il n'y a pas de bug",
-    "La couverture mesure la qualité des assertions",
-    "Plus de tests veut toujours dire plus de pertinence"
-   ],
-   "why": "C'est l'avertissement du README. Pour tester la pertinence, on a cassé volontairement le code de 13 façons : cela a révélé plusieurs trous dans les tests, comblés ensuite.",
-   "src": "Makefile:12",
-   "show": [
-    "Makefile:10-19"
-   ]
-  },
-  {
-   "id": "tests-17",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "Combien y a-t-il de tests unitaires et de tests de perf ?",
-   "options": [
-    "36 unitaires et 3 de perf, avec une couverture de 99 %",
-    "20 unitaires et 5 de perf (couverture de 80 %)",
-    "36 en tout, perf comprise (couverture de 99 %)",
-    "100 unitaires et 10 de perf (couverture de 95 %)"
-   ],
-   "why": "make unit_test lance les 36 premiers, make perf_test les 3 autres, make test lance les 39.",
-   "covers": [
-    "make:test",
-    "make:unit_test",
-    "make:perf_test"
-   ],
-   "src": "Makefile:4",
-   "show": [
-    "Makefile:2-12"
-   ]
-  },
-  {
-   "id": "tests-18",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "Pourquoi les tests unitaires du domain n'utilisent-ils aucun mock ?",
-   "options": [
-    "Il n'y a rien d'externe à remplacer : ce sont de simples fonctions sur des données",
-    "MagicMock ne sait pas remplacer des fonctions qui utilisent struct",
-    "Les mocks ralentissent trop les tests du codec sur de gros jeux de points",
-    "Le domain contient du code Flask qu'il faudrait isoler du reste"
-   ],
-   "why": "Les mocks servent à remplacer ce qui sort du programme (réseau, autre couche). Le domain n'en a pas besoin.",
-   "src": "tests/domain/test_binary_codec.py:4",
-   "show": [
-    "tests/domain/test_binary_codec.py:4-15"
-   ]
-  },
-  {
-   "id": "tests-19",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "À quoi sert l'organisation Arrange / Act / Assert (3 blocs séparés par une ligne vide) ?",
-   "options": [
-    "Préparer les données, appeler le code testé, puis vérifier le résultat",
-    "Créer les fichiers du test, les lancer, puis les supprimer",
-    "Écrire le test, le faire échouer, puis écrire le code pour le faire passer (rouge, vert)",
-    "Lancer trois tests en parallèle pour gagner du temps"
-   ],
-   "why": "Quand un test échoue, on voit tout de suite dans quel bloc chercher.",
-   "src": "tests/domain/test_triangulation_algorithm.py:23",
-   "show": [
-    "tests/domain/test_triangulation_algorithm.py:23-30"
-   ]
-  },
-  {
-   "id": "tests-20",
-   "cat": "tests",
-   "level": 2,
-   "type": "qcm",
-   "q": "Pourquoi le test « point en double » utilise-t-il un carré avec un coin répété ?",
-   "options": [
-    "Avec un simple triangle, un algo sans filtre passait quand même ce test",
-    "Un triangle est interdit par l'énoncé dès qu'on teste un point en double",
-    "Le carré donne un résultat plus facile à calculer à la main",
-    "Les doublons n'existent que sur les coins d'une forme fermée"
-   ],
-   "why": "On l'a découvert en cassant le code : un test qui ne détecte aucune erreur est un test bidon, même s'il passe.",
-   "src": "triangulator/domain/point.py:1",
-   "covers": [
-    "triangulator/domain/point.py",
-    "triangulator/domain/triangle.py",
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/domain/point.py:1-12"
-   ]
-  },
-  {
-   "id": "tests-21",
-   "cat": "tests",
-   "level": 3,
-   "type": "qcm",
-   "q": "Pourquoi avoir ajouté un test où les points sont donnés dans le désordre ?",
-   "options": [
-    "Les autres jeux de points étaient déjà triés : un tri faux n'était pas détecté",
-    "Les points dans le désordre servent à tester la vitesse du tri",
-    "Le format binaire de l'énoncé impose de recevoir les points dans un ordre aléatoire",
-    "Sans ce test, la couverture de la fonction de tri restait sous 80 %"
-   ],
-   "why": "Même démarche : casser le tri n'échouait aucun test, donc on a ajouté celui-là.",
-   "src": "tests/domain/test_triangulation_algorithm.py:104",
-   "show": [
-    "tests/domain/test_triangulation_algorithm.py:104-115"
-   ]
-  },
-  {
-   "id": "outils-1",
-   "cat": "outils",
-   "level": 1,
-   "type": "qcm",
-   "q": "Que lance ~make unit_test~ ?",
-   "options": [
-    "Tous les tests sauf ceux de perf",
-    "Seulement les tests de perf",
-    "La documentation",
-    "Ruff"
-   ],
-   "why": "Les cibles du Makefile imposées par l'énoncé : test, unit_test, perf_test, coverage, lint, doc.",
-   "src": "Makefile:4",
-   "covers": [
-    "make:unit_test"
-   ],
-   "show": [
-    "Makefile:2-12"
-   ]
-  },
-  {
-   "id": "outils-2",
-   "cat": "outils",
-   "level": 1,
-   "type": "qcm",
-   "q": "Quand ~make coverage~ échoue-t-il ?",
-   "options": [
-    "Si la couverture est sous 80 % ou si des tests échouent",
-    "Si ruff trouve une erreur de style dans le code",
-    "Si le dossier htmlcov existe déjà avant le lancement de la commande",
-    "Si un test de perf dépasse sa limite de temps"
-   ],
-   "why": "~--fail-under=80~ est dans le Makefile : c'est comme une quality gate Sonar. Le résultat réel est 99 %.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
-   "covers": [
-    "make:coverage",
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
-    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
-   ]
-  },
-  {
-   "id": "outils-3",
-   "cat": "outils",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que vérifie ~ruff check~ avec le pyproject.toml du projet ?",
-   "options": [
-    "Les docstrings, le style, les imports et quelques pièges courants du code",
-    "Seulement que le code s'exécute sans erreur de syntaxe",
-    "La vitesse du code et sa consommation de mémoire",
-    "La couverture des tests, ligne par ligne, dans tout le projet"
-   ],
-   "why": "Pas le droit de retirer des règles, seulement d'en ajouter. Le but : « ruff check » n'a plus rien à redire.",
-   "src": "Makefile:16",
-   "show": [
-    "Makefile:15-16",
-    "pyproject.toml:1-10"
-   ],
-   "covers": [
-    "make:lint"
-   ]
-  },
-  {
-   "id": "outils-4",
-   "cat": "outils",
-   "level": 2,
-   "type": "qcm",
-   "q": "Pourquoi un environnement virtuel ~.venv~ sur les PC de l'école ?",
-   "options": [
-    "pip install est bloqué dans le Python du système, le venv en donne un propre",
-    "Python 3.10 n'est pas installé : le venv le télécharge pour le projet",
-    "Flask refuse de démarrer tant qu'un environnement virtuel n'est pas actif sur la machine",
-    "Le venv accélère les tests en gardant les modules chargés en mémoire"
-   ],
-   "why": "L'erreur affichée était « externally-managed-environment ». Il faut activer le venv à chaque nouveau terminal.",
-   "covers": [
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "src": "RETEX.md:14",
-   "show": [
-    "RETEX.md:12-22"
-   ]
-  },
-  {
-   "id": "outils-5",
-   "cat": "outils",
-   "level": 2,
-   "type": "qcm",
-   "q": "Pourquoi ~python -m pytest~ plutôt que ~pytest~ ?",
-   "options": [
-    "Ça ajoute le dossier courant au chemin d'import : ~from triangulator…~ fonctionne",
-    "Ça lance les tests en parallèle sur tous les cœurs du processeur",
-    "Ça active le venv automatiquement avant de lancer pytest",
-    "Ça évite d'avoir à écrire un fichier pyproject.toml"
-   ],
-   "why": "En plus, pyproject.toml contient ~pythonpath = [\".\"]~.",
-   "src": "pyproject.toml:14",
-   "show": [
-    "pyproject.toml:12-17"
-   ]
-  },
-  {
-   "id": "outils-6",
-   "cat": "outils",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que produit ~make doc~ ?",
-   "options": [
-    "La documentation HTML, générée par pdoc dans docs/ à partir des docstrings",
-    "Un fichier PDF du rapport, généré par coverage dans htmlcov/",
-    "Un fichier README mis à jour avec la liste des fonctions",
-    "Un site web complet que Flask sert sur le port 8000"
-   ],
-   "why": "D'où l'intérêt des docstrings partout : sans elles, la documentation serait vide.",
-   "src": "Makefile:18",
-   "covers": [
-    "make:doc"
-   ],
-   "show": [
-    "Makefile:16-19"
-   ]
-  },
-  {
-   "id": "outils-7",
-   "cat": "outils",
-   "level": 2,
-   "type": "qcm",
-   "q": "Pourquoi des docstrings partout, même dans les tests ?",
-   "options": [
-    "La règle D de ruff les impose, et pdoc s'en sert pour la documentation",
-    "Python refuse d'exécuter une fonction qui n'a pas de docstring",
-    "pytest affiche le texte de la docstring à la place du nom du test qui échoue",
-    "La couverture ne compte une fonction que si elle a une docstring"
-   ],
-   "why": "C'est aussi pour ça que les docstrings sont écrites sans accents et avec des verbes comme « Retourne » : la règle D401 refusait certains mots français.",
-   "src": "pyproject.toml:3",
-   "show": [
-    "pyproject.toml:1-11"
-   ]
-  },
-  {
-   "id": "outils-8",
-   "cat": "outils",
-   "level": 1,
-   "type": "qcm",
-   "q": "Dans un Makefile, qu'est-ce qui est obligatoire avant chaque commande ?",
-   "options": [
-    "Une tabulation",
-    "4 espaces",
-    "Un point-virgule",
-    "Rien"
-   ],
-   "why": "Avec des espaces, make affiche « missing separator ».",
-   "src": "triangulator/domain/point.py:1",
-   "covers": [
-    "triangulator/domain/point.py"
-   ],
-   "show": [
-    "triangulator/domain/point.py:1-12"
-   ]
-  },
-  {
-   "id": "outils-9",
-   "cat": "outils",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que contient la partie ~[tool.pytest.ini_options]~ du pyproject ?",
-   "options": [
-    "testpaths, pythonpath et la déclaration du marker perf (pytest)",
-    "Les règles ruff activées : D, E, F, UP, B, SIM et I",
-    "La liste des dépendances Flask et leurs versions exactes",
-    "Le port du serveur et l'adresse du PointSetManager"
-   ],
-   "why": "Sans la déclaration du marker, pytest afficherait un avertissement à chaque ~@pytest.mark.perf~.",
-   "src": "pyproject.toml:12",
-   "show": [
-    "pyproject.toml:10-17"
-   ]
-  },
-  {
-   "id": "outils-10",
-   "cat": "outils",
-   "level": 2,
-   "type": "qcm",
-   "q": "« Test first » : que veut dire cette démarche ?",
-   "options": [
-    "Écrire les tests avant le code : à la séance 4, ils échouaient tous",
-    "Écrire d'abord toute la documentation, puis le code qui la respecte à la lettre",
-    "Lancer les tests en premier dans le Makefile, avant ruff et pdoc",
-    "Tester seulement le premier fichier créé, puis passer au suivant"
-   ],
-   "why": "Ensuite les tests ont le droit d'évoluer quand la réalité rattrape la théorie, et ils l'ont fait.",
-   "src": "README.md:259",
-   "show": [
-    "README.md:257-267"
-   ]
-  },
-  {
-   "id": "outils-11",
-   "cat": "outils",
-   "level": 1,
-   "type": "qcm",
-   "q": "Pourquoi les fonctions vides levaient-elles ~NotImplementedError~ ?",
-   "options": [
-    "Chaque test s'exécute et échoue proprement, au lieu d'une erreur d'import",
-    "Python interdit les fonctions sans corps : il faut au moins lever une erreur",
-    "Le linter ruff refuse les fonctions vides sans cette instruction",
-    "Cela accélère l'exécution des tests tant que le code n'est pas écrit"
-   ],
-   "why": "On obtenait ainsi « 36 failed » : un échec par test, avec la même cause claire.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
-   "covers": [
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
-    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
-   ]
-  },
-  {
-   "id": "outils-12",
-   "cat": "outils",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que mesure vraiment ~coverage~ ?",
-   "options": [
-    "Les lignes de code exécutées pendant toute la suite de tests",
-    "Le nombre de bugs que les tests ont détectés",
-    "Si les assertions des tests sont pertinentes",
-    "Le temps passé dans chaque fonction pendant les tests"
-   ],
-   "why": "Une ligne exécutée n'est pas forcément vérifiée. Voilà pourquoi on a aussi cassé le code exprès pour voir si les tests réagissaient.",
-   "src": "Makefile:11",
-   "show": [
-    "Makefile:9-19"
-   ]
-  },
-  {
-   "id": "outils-13",
-   "cat": "outils",
-   "level": 2,
-   "type": "qcm",
-   "q": "Comment lance-t-on le serveur ?",
-   "options": [
-    "python -m triangulator.main (port 8000)",
-    "make run (port 8000)",
-    "flask test (port 5000)",
-    "python tests/main.py (port 8000)"
-   ],
-   "why": "Le serveur contacte le PointSetManager à l'adresse de POINT_SET_MANAGER_URL (par défaut http://localhost:5000).",
-   "src": "triangulator/main.py:1",
-   "covers": [
-    "triangulator/main.py"
-   ],
-   "show": [
-    "triangulator/main.py:1-12"
-   ]
-  },
-  {
-   "id": "code-1",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait cette ligne ?",
-   "options": [
-    "Elle trie les indices selon x, puis y en cas d'égalité, des points correspondants",
-    "Elle trie les points selon leur indice dans la liste d'origine",
-    "Elle trie les points selon y, puis x en cas d'égalité",
-    "Elle trie les indices et retire en même temps les doublons"
-   ],
-   "code": "indices.sort(key=lambda i: (points[i].x, points[i].y))",
-   "why": "~lambda i: ...~ est une petite fonction sans nom (comme une lambda Java). ~key~ dit sur quoi comparer, et le tuple (x, y) compare x puis y.",
-   "src": "triangulator/domain/triangulation_algorithm.py:26",
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:15-39",
-    "triangulator/application/service/triangulation_service.py:27-30"
-   ]
-  },
-  {
    "id": "code-2",
-   "cat": "code",
+   "cat": "algo",
    "level": 2,
    "type": "qcm",
    "q": "Que teste cette condition ?",
    "options": [
-    "La pile a au moins 2 points et p est en dessous de sa dernière arête",
+    "La pile a au moins 2 points et p est en dessous de sa dernière arête visible",
     "La pile du bas est vide, ou elle ne contient qu'un seul point à tester",
     "p est au-dessus de la dernière arête de la pile du bas",
     "On parcourt chaque point de bas pour le comparer à p"
@@ -2211,683 +704,6 @@
    "show": [
     "triangulator/domain/triangulation_algorithm.py:15-39",
     "triangulator/application/service/triangulation_service.py:27-30"
-   ]
-  },
-  {
-   "id": "code-3",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait cette ligne ?",
-   "options": [
-    "Elle crée le triangle (avant-dernier, dernier, p) et l'ajoute à la liste",
-    "Elle supprime de la liste le triangle déjà formé par (avant-dernier, dernier, p)",
-    "Elle crée un nouveau point à partir des deux derniers points de la pile actuelle",
-    "Elle trie la liste de triangles autour du point p"
-   ],
-   "code": "triangles.append(Triangle(bas[-2], bas[-1], p))",
-   "why": "Ce sont des indices : le triangle contient trois numéros de points, pas leurs coordonnées.",
-   "src": "triangulator/domain/triangulation_algorithm.py:34",
-   "covers": [
-    "triangulator/domain/point.py",
-    "triangulator/domain/triangle.py",
-    "triangulator/domain/triangle.py::Triangle"
-   ],
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:15-39",
-    "triangulator/application/service/triangulation_service.py:27-30"
-   ]
-  },
-  {
-   "id": "code-4",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait cette ligne ?",
-   "options": [
-    "Elle lit x et y du i-ème point : 4 octets de compteur, puis 8 octets par point",
-    "Elle lit les deux premiers points de data, d'un seul coup, sans passer par une boucle",
-    "Elle écrit x et y du i-ème point dans data, à la bonne position, sans le compteur",
-    "Elle lit le i-ème triangle : 3 indices de 4 octets chacun"
-   ],
-   "code": "x, y = struct.unpack_from(\"<ff\", data, 4 + i * 8)",
-   "why": "~x, y = ...~ « déballe » le tuple de 2 valeurs renvoyé, comme si on faisait deux affectations.",
-   "src": "triangulator/domain/binary_codec.py:22",
-   "covers": [
-    "triangulator/domain/point.py",
-    "triangulator/domain/triangle.py"
-   ],
-   "show": [
-    "triangulator/domain/binary_codec.py:10-24",
-    "triangulator/domain/binary_codec.py:28-31"
-   ]
-  },
-  {
-   "id": "code-5",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait cette ligne ?",
-   "options": [
-    "Elle lit le nombre de points (4 premiers octets) ; ~[0]~ prend l'élément du tuple",
-    "Elle écrit le nombre 0 au début de data pour réserver la place",
-    "Elle compte les octets de data et garde le premier résultat",
-    "Elle lit le premier point de data et renvoie sa coordonnée x"
-   ],
-   "code": "nombre = struct.unpack_from(\"<I\", data, 0)[0]",
-   "why": "~unpack_from~ renvoie toujours un tuple, même pour une seule valeur : d'où le ~[0]~.",
-   "src": "triangulator/domain/binary_codec.py:14",
-   "show": [
-    "triangulator/domain/binary_codec.py:10-24",
-    "triangulator/domain/binary_codec.py:28-31"
-   ]
-  },
-  {
-   "id": "code-6",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que calcule cette ligne ?",
-   "options": [
-    "La position où les points se terminent : 4 octets de compteur + 8 par point",
-    "Le nombre total de points une fois les doublons retirés",
-    "La taille d'un seul point, comptée avec son compteur",
-    "La position du premier triangle dans un Triangles"
-   ],
-   "code": "fin = 4 + nombre * 8",
-   "why": "C'est cette valeur qu'on compare à ~len(data)~ pour savoir s'il manque des octets.",
-   "src": "triangulator/domain/binary_codec.py:15",
-   "covers": [
-    "triangulator/domain/point.py",
-    "triangulator/domain/triangle.py"
-   ],
-   "show": [
-    "triangulator/domain/binary_codec.py:10-24",
-    "triangulator/domain/binary_codec.py:28-31"
-   ]
-  },
-  {
-   "id": "code-7",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait cette ligne ?",
-   "options": [
-    "Elle convertit un point en 8 octets et l'ajoute à la liste",
-    "Elle lit 8 octets et les convertit en un nouveau Point",
-    "Elle crée un Point et l'ajoute à la liste des morceaux",
-    "Elle ajoute 8 octets vides pour réserver la place du point"
-   ],
-   "code": "morceaux.append(struct.pack(\"<ff\", point.x, point.y))",
-   "why": "On colle tous les morceaux à la fin avec ~b\"\".join(morceaux)~.",
-   "src": "triangulator/domain/binary_codec.py:39",
-   "covers": [
-    "triangulator/domain/point.py",
-    "triangulator/domain/point.py::Point"
-   ],
-   "show": [
-    "triangulator/domain/binary_codec.py:35-41",
-    "triangulator/domain/binary_codec.py:61-64"
-   ]
-  },
-  {
-   "id": "code-8",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait cette ligne ?",
-   "options": [
-    "Elle colle tous les morceaux d'octets en un seul objet bytes",
-    "Elle sépare l'objet bytes en plusieurs morceaux d'octets de 4 octets",
-    "Elle convertit les morceaux en une seule chaîne de caractères",
-    "Elle trie les morceaux d'octets par ordre croissant"
-   ],
-   "code": "return b\"\".join(morceaux)",
-   "why": "~b\"\"~ est un bytes vide : ~.join(liste)~ assemble tous les éléments de la liste avec lui entre chaque (donc rien).",
-   "src": "triangulator/domain/binary_codec.py:41",
-   "show": [
-    "triangulator/domain/binary_codec.py:35-41",
-    "triangulator/domain/binary_codec.py:61-64"
-   ]
-  },
-  {
-   "id": "code-9",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait ce code ?",
-   "options": [
-    "Il garde le premier de chaque point : ça marche car Point est hashable",
-    "Il compte combien de fois chaque point apparaît dans la liste, puis les trie",
-    "Il trie les indices pour que les doublons soient côte à côte dans la liste",
-    "Il remplace chaque doublon par le point suivant de la liste"
-   ],
-   "code": "deja_vus = set()\nfor i in range(len(points)):\n    if points[i] not in deja_vus:\n        deja_vus.add(points[i])\n        indices.append(i)",
-   "why": "Un ~set~ est un ensemble sans doublons (comme HashSet). Sans ~frozen=True~, Point ne pourrait pas y être mis.",
-   "src": "triangulator/domain/triangulation_algorithm.py:19",
-   "covers": [
-    "triangulator/domain/point.py",
-    "triangulator/domain/point.py::Point"
-   ],
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:15-39",
-    "triangulator/application/service/triangulation_service.py:27-30"
-   ]
-  },
-  {
-   "id": "code-10",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait cette ligne ?",
-   "options": [
-    "Elle déclare une route GET : ce qui est entre <> est passé à la fonction dessous",
-    "Elle lance le serveur Flask sur le port donné dans le texte de la route, au démarrage",
-    "Elle importe la fonction get_triangulation depuis un autre fichier du projet Flask",
-    "Elle crée un test qui appelle la route /triangulation/..."
-   ],
-   "code": "@app.get(\"/triangulation/<point_set_id>\")",
-   "why": "C'est un décorateur, comme une annotation Java (@GetMapping). La fonction est définie dans ~create_app~ pour pouvoir utiliser ~service~.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:23",
-   "covers": [
-    "route:GET /triangulation/{pointSetId}",
-    "triangulator/infrastructure/controller/triangulation_controller.py::create_app"
-   ],
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:19-42",
-    "triangulator/main.py:17-20"
-   ]
-  },
-  {
-   "id": "code-11",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait cette ligne ?",
-   "options": [
-    "Elle renvoie un JSON {code, message} avec le code HTTP status (tuple corps + statut)",
-    "Elle renvoie seulement le code HTTP status, sans corps de réponse",
-    "Elle écrit le JSON {code, message} dans un fichier de log",
-    "Elle lève une exception HTTP que Flask transforme en page d'erreur"
-   ],
-   "code": "return jsonify(code=code, message=message), status",
-   "why": "~jsonify(code=code, message=message)~ fabrique la réponse JSON. Le ~, status~ donne le code HTTP.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:16",
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
-    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
-   ]
-  },
-  {
-   "id": "code-12",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait cette ligne ?",
-   "options": [
-    "Elle appelle l'URL (5 s d'attente au plus) et renvoie le corps en octets",
-    "Elle ouvre un fichier local à cette adresse et renvoie son contenu sous forme de texte",
-    "Elle envoie un POST à l'URL, attend la réponse, puis ferme proprement la connexion",
-    "Elle lance un petit serveur qui attend 5 secondes"
-   ],
-   "code": "return urlopen(url, timeout=5).read()",
-   "why": "~urlopen~ vient de la bibliothèque standard : c'est pour ça qu'on n'a pas besoin de ~requests~.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:23",
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:19-30",
-    "triangulator/application/service/triangulation_service.py:20-23"
-   ]
-  },
-  {
-   "id": "code-13",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait cette ligne ?",
-   "options": [
-    "Elle attrape l'une OU l'autre des deux erreurs et la nomme error",
-    "Elle attrape seulement le cas où les deux erreurs arrivent ensemble",
-    "Elle ignore ces deux erreurs et continue le programme",
-    "Elle relance les deux erreurs vers la fonction appelante"
-   ],
-   "code": "except (URLError, TimeoutError) as error:",
-   "why": "Le tuple entre parenthèses se lit « URLError ou TimeoutError ». Le ~as error~ donne un nom à l'erreur attrapée.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:29",
-   "covers": [
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:19-30",
-    "triangulator/application/service/triangulation_service.py:20-23"
-   ]
-  },
-  {
-   "id": "code-14",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait cette ligne dans un test ?",
-   "options": [
-    "Elle remplace urlopen par fake_urlopen dans le module du client, le temps du test",
-    "Elle crée un fichier fake_urlopen.py qui remplace urlopen pour tous les tests du projet",
-    "Elle supprime urlopen du module du client pour toute la suite de tests du projet entier",
-    "Elle lance le test deux fois : avec le vrai urlopen puis avec le faux"
-   ],
-   "code": "monkeypatch.setattr(point_set_manager_client, \"urlopen\", fake_urlopen)",
-   "why": "Le test peut alors décider de ce que « répond le réseau », sans jamais l'utiliser.",
-   "src": "tests/infrastructure/client/test_point_set_manager_client.py:27",
-   "covers": [
-    "triangulator/infrastructure/client/point_set_manager_client.py"
-   ],
-   "show": [
-    "tests/infrastructure/client/test_point_set_manager_client.py:21-34"
-   ]
-  },
-  {
-   "id": "code-15",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait cette ligne ?",
-   "options": [
-    "Elle lit le JSON de la réponse et vérifie que le champ code vaut POINT_SET_NOT_FOUND",
-    "Elle vérifie que le statut HTTP de la réponse vaut POINT_SET_NOT_FOUND",
-    "Elle crée une réponse JSON dont le champ code vaut POINT_SET_NOT_FOUND",
-    "Elle compare les octets de la réponse au texte POINT_SET_NOT_FOUND"
-   ],
-   "code": "assert response.get_json()[\"code\"] == \"POINT_SET_NOT_FOUND\"",
-   "why": "Le statut est vérifié sur la ligne d'avant. Ici on vérifie que le JSON d'erreur est le bon.",
-   "src": "tests/infrastructure/controller/test_triangulation_controller.py:52",
-   "covers": [
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "tests/infrastructure/controller/test_triangulation_controller.py:45-52"
-   ]
-  },
-  {
-   "id": "code-16",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que signifie le ~_~ dans cette boucle ?",
-   "options": [
-    "On répète count fois sans utiliser la variable de boucle",
-    "C'est une variable spéciale de Python qui contient le dernier tour",
-    "La boucle est infinie : le _ est remplacé à chaque tour",
-    "La boucle parcourt les valeurs à l'envers, de count à 0"
-   ],
-   "code": "for _ in range(count):",
-   "why": "C'est une convention : un ~_~ dit « cette variable ne sert à rien », et ruff ne s'en plaint pas.",
-   "src": "tests/perf/test_performance.py:18",
-   "show": [
-    "tests/perf/test_performance.py:13-20"
-   ]
-  },
-  {
-   "id": "code-17",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que calcule cette ligne ?",
-   "options": [
-    "Le produit vectoriel (a→b) × (a→c) : son signe dit où est c par rapport à a→b",
-    "La distance entre a et c, calculée avec la formule de Pythagore",
-    "La somme des coordonnées des trois points, divisée par trois",
-    "Le milieu du segment [a, c], utilisé pour trier les points"
-   ],
-   "code": "return (pb.x - pa.x) * (pc.y - pa.y) - (pb.y - pa.y) * (pc.x - pa.x)",
-   "why": "Positif : c est à gauche (au-dessus quand on va de gauche à droite). Négatif : en dessous. Zéro : alignés.",
-   "src": "triangulator/domain/triangulation_algorithm.py:12",
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:6-12",
-    "triangulator/domain/triangulation_algorithm.py:32-35"
-   ]
-  },
-  {
-   "id": "code-18",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait ce code à la fin de ~main.py~ ?",
-   "options": [
-    "Il lance le serveur seulement si le fichier est exécuté directement, pas importé",
-    "Il lance le serveur à chaque fois que le fichier est importé, y compris par un test",
-    "Il vérifie que le serveur tourne déjà avant de le relancer",
-    "Il arrête le serveur proprement quand le programme se termine, sans laisser de port ouvert"
-   ],
-   "code": "if __name__ == \"__main__\":\n    app.run(port=8000)",
-   "why": "C'est la seule ligne non couverte par les tests (d'où 99 % et pas 100 %) : un test qui lancerait le serveur bloquerait.",
-   "src": "triangulator/main.py:20",
-   "covers": [
-    "triangulator/main.py"
-   ],
-   "show": [
-    "triangulator/main.py:20-22"
-   ]
-  },
-  {
-   "id": "code-19",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que vérifie cette ligne ?",
-   "options": [
-    "Que la somme des aires vaut 4 : ni trou ni chevauchement dans le carré 2×2",
-    "Que le nombre de triangles obtenus est bien égal à 4",
-    "Que chaque triangle a une aire de 4 unités de surface",
-    "Que les quatre coins du carré sont bien présents dans la liste"
-   ],
-   "code": "assert aire_totale(points, triangles) == 4.0",
-   "why": "Le nombre de triangles est vérifié à part, juste au-dessus.",
-   "src": "tests/domain/test_triangulation_algorithm.py:51",
-   "show": [
-    "tests/domain/test_triangulation_algorithm.py:43-51"
-   ]
-  },
-  {
-   "id": "code-20",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que génèrent ces lignes ?",
-   "options": [
-    "Une classe avec constructeur, égalité et hash générés, non modifiable",
-    "Une classe avec des getters et des setters générés automatiquement pour x et y",
-    "Une fonction qui renvoie un tuple (x, y) non modifiable",
-    "Une classe abstraite que chaque sous-classe doit compléter avec ses propres champs"
-   ],
-   "code": "@dataclass(frozen=True)\nclass Point:\n    \"\"\"Un point en 2D.\"\"\"\n\n    x: float\n    y: float",
-   "why": "Comme un record Java. ~x: float~ est une indication de type : Python ne la vérifie pas.",
-   "src": "triangulator/domain/point.py:10",
-   "covers": [
-    "triangulator/domain/point.py::Point"
-   ],
-   "show": [
-    "triangulator/domain/point.py:9-14"
-   ]
-  },
-  {
-   "id": "code-21",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait ce morceau ?",
-   "options": [
-    "Une chaîne où chaque {…} est remplacé par la valeur de la variable",
-    "Un dictionnaire où chaque {…} devient une clé associée à une variable",
-    "Un formatage binaire où chaque {…} est un nombre sur 4 octets",
-    "Une chaîne brute où les {…} sont gardés tels quels, sans remplacement"
-   ],
-   "code": "url = f\"{self.base_url}/pointset/{point_set_id}\"",
-   "why": "Équivalent de ~String.format~ ou d'une concaténation. Le ~f~ devant les guillemets est ce qui l'active.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:21",
-   "covers": [
-    "route:POST /pointset",
-    "route:GET /pointset/{pointSetId}"
-   ],
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:19-30",
-    "triangulator/application/service/triangulation_service.py:20-23"
-   ]
-  },
-  {
-   "id": "code-22",
-   "cat": "code",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que fait ce bloc ?",
-   "options": [
-    "404 devient « introuvable », toute autre erreur HTTP devient « indisponible »",
-    "Toute erreur HTTP devient « introuvable », quel que soit son code",
-    "Les erreurs HTTP sont ignorées et la fonction renvoie alors des octets vides à l'appelant",
-    "Seule l'erreur 503 est gérée, les autres remontent au controller"
-   ],
-   "code": "except HTTPError as error:\n    if error.code == 404:\n        raise PointSetNotFoundError() from error\n    raise PointSetManagerUnavailableError() from error",
-   "why": "C'est la traduction qu'on teste avec deux tests : un 404 et un 503.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:25",
-   "covers": [
-    "triangulator/domain/exceptions.py::PointSetNotFoundError",
-    "triangulator/domain/exceptions.py::PointSetManagerUnavailableError",
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:19-30",
-    "triangulator/application/service/triangulation_service.py:20-23"
-   ]
-  },
-  {
-   "id": "oral-1",
-   "cat": "oral",
-   "level": 1,
-   "type": "qcm",
-   "q": "Pourquoi « moins de 3 points » donne-t-il une liste vide plutôt qu'une erreur ?",
-   "options": [
-    "Un PointSet de 0 à 2 points est valide : il n'a juste aucun triangle",
-    "Le yml de l'API impose de renvoyer une liste vide dans ce cas",
-    "Flask transforme toute erreur du service en liste vide",
-    "Une liste vide est plus rapide à renvoyer qu'une erreur HTTP complète"
-   ],
-   "why": "Ton plan laissait la question ouverte (« erreur ? résultat vide ? »). On a tranché, et trois asserts du test le vérifient.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
-   "covers": [
-    "triangulator/domain/triangle.py",
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
-    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
-   ]
-  },
-  {
-   "id": "oral-2",
-   "cat": "oral",
-   "level": 2,
-   "type": "qcm",
-   "q": "Quelle correction a été faite par rapport au plan sur les codes HTTP ?",
-   "options": [
-    "Le plan disait 404 si le PointSetManager est injoignable, le yml dit 503",
-    "Le plan disait 503 pour un id inconnu, le yml dit 404 pour tout",
-    "Le plan disait 400 si le PointSetManager répond mal, mais le yml dit 500 dans ce cas",
-    "Le plan ne parlait d'aucun code, alors que le yml les impose tous"
-   ],
-   "why": "Cette correction est dans le RETEX, dans « Écarts par rapport au plan ».",
-   "src": "RETEX.md:33",
-   "show": [
-    "RETEX.md:31-37"
-   ]
-  },
-  {
-   "id": "oral-3",
-   "cat": "oral",
-   "level": 3,
-   "type": "qcm",
-   "q": "Pourquoi le client de test de Flask plutôt qu'une fonction qui renvoie un tuple ?",
-   "options": [
-    "Ça vérifie les vrais codes HTTP et le type de la réponse reçue",
-    "Ça évite d'écrire des tests pour le service",
-    "Les tuples n'existent pas dans les fonctions Flask",
-    "Ça rend les tests plus rapides à écrire que des fonctions"
-   ],
-   "why": "Dans le plan, le controller devait renvoyer un tuple. Avec ~test_client()~ on teste réellement ce que verrait un client.",
-   "src": "RETEX.md:34",
-   "show": [
-    "RETEX.md:32-37"
-   ]
-  },
-  {
-   "id": "oral-4",
-   "cat": "oral",
-   "level": 2,
-   "type": "qcm",
-   "q": "Quel élément n'était pas prévu dans le plan et a dû être ajouté ?",
-   "options": [
-    "Le client HTTP du PointSetManager",
-    "Le dossier tests/perf pour les tests de performance",
-    "Le Makefile et ses six cibles",
-    "La classe Point avec ses deux champs x et y"
-   ],
-   "why": "Il fallait bien un endroit pour l'appel HTTP. Le séparer du service permet de tester le service sans réseau.",
-   "src": "triangulator/domain/point.py:10",
-   "covers": [
-    "triangulator/domain/point.py::Point"
-   ],
-   "show": [
-    "triangulator/domain/point.py:10-14",
-    "triangulator/domain/binary_codec.py:1-3"
-   ]
-  },
-  {
-   "id": "oral-5",
-   "cat": "oral",
-   "level": 3,
-   "type": "qcm",
-   "q": "Pourquoi viser 80 % de couverture plutôt que 100 % ?",
-   "options": [
-    "Choix du plan : des tests utiles plutôt qu'un chiffre (résultat réel : 99 %)",
-    "100 % est impossible à atteindre en Python à cause des lignes de docstrings",
-    "coverage s'arrête automatiquement dès que 80 % sont atteints",
-    "ruff impose un seuil de couverture de 80 % dans ses règles"
-   ],
-   "why": "Le seuil 80 % est vérifié automatiquement par le Makefile. En pratique, un petit projet comme celui-ci se couvre presque entièrement.",
-   "src": "RETEX.md:28",
-   "show": [
-    "RETEX.md:26-36"
-   ]
-  },
-  {
-   "id": "oral-6",
-   "cat": "oral",
-   "level": 3,
-   "type": "qcm",
-   "q": "Parmi ces points, lequel est une vraie limite connue du projet ?",
-   "options": [
-    "Le format little-endian est supposé, jamais testé avec un vrai PointSetManager",
-    "L'algorithme se trompe dès qu'un PointSet contient un seul point en double ou aligné",
-    "Le codec refuse un PointSet vide, qui est pourtant valide",
-    "Aucun cas d'erreur n'est testé, seulement les cas qui marchent"
-   ],
-   "why": "Autres limites : la triangulation n'est pas de Delaunay, et les limites de temps des tests de perf dépendent de la machine.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
-   "covers": [
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
-    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
-   ]
-  },
-  {
-   "id": "oral-7",
-   "cat": "oral",
-   "level": 3,
-   "type": "qcm",
-   "q": "Que se passe-t-il si un bug imprévu survient dans le service ?",
-   "options": [
-    "Flask renvoie sa page d'erreur 500 en HTML, pas le JSON {code, message}",
-    "Le Triangulator renvoie un JSON TRIANGULATION_FAILED, comme le prévoit le yml",
-    "Le serveur redémarre automatiquement puis rejoue la requête",
-    "Le client reçoit un 200 avec un binaire de triangles vide"
-   ],
-   "why": "Seules les trois erreurs prévues sont attrapées dans le controller. Un handler général serait une amélioration.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
-   "covers": [
-    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
-   ],
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
-    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
-   ]
-  },
-  {
-   "id": "oral-8",
-   "cat": "oral",
-   "level": 2,
-   "type": "qcm",
-   "q": "Un jury demande : « pourquoi pas numpy ou scipy ? ». Que répondre ?",
-   "options": [
-    "C'est interdit : tout s'écrit from scratch, seule Flask est autorisée",
-    "Elles sont trop lentes pour trianguler plus de 100 000 points",
-    "Elles ne s'installent pas sur les PC de l'école à cause de l'environnement virtuel",
-    "On les a écartées car elles n'acceptent pas le format binaire"
-   ],
-   "why": "C'est écrit dans l'énoncé : un environnement Python minimaliste, avec uniquement ce qu'il y a dans requirements.txt.",
-   "src": "README.md:180",
-   "show": [
-    "README.md:178-188"
-   ]
-  },
-  {
-   "id": "oral-9",
-   "cat": "oral",
-   "level": 3,
-   "type": "qcm",
-   "q": "Et si le PointSetManager répond très lentement ?",
-   "options": [
-    "Le client abandonne après 5 secondes, puis le Triangulator répond 503",
-    "Le Triangulator attend la réponse sans limite de temps",
-    "Le Triangulator répond 404 : le PointSet n'a pas été trouvé à temps",
-    "Le Triangulator répond 200 avec une liste de triangles vide"
-   ],
-   "why": "Le TimeoutError est attrapé avec URLError dans le client.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:23",
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:19-30",
-    "triangulator/application/service/triangulation_service.py:20-23"
-   ]
-  },
-  {
-   "id": "oral-10",
-   "cat": "oral",
-   "level": 3,
-   "type": "qcm",
-   "q": "Qu'est-ce qui rend un test « pertinent » selon la démarche suivie ?",
-   "options": [
-    "Il échoue quand on casse le code : on l'a vérifié en cassant le code 13 fois",
-    "Il a un nom long et précis qui décrit exactement le cas testé",
-    "Il s'exécute en moins d'une milliseconde grâce aux faux objets",
-    "Il fait augmenter la couverture de code d'au moins un point"
-   ],
-   "why": "Résultat : toutes les cassures sont détectées. Cela a aussi permis de repérer des tests trop faibles et de les corriger.",
-   "src": "README.md:15",
-   "show": [
-    "README.md:13-23"
-   ]
-  },
-  {
-   "id": "oral-11",
-   "cat": "oral",
-   "level": 3,
-   "type": "qcm",
-   "q": "Pourquoi les tests ont-ils évolué entre la version « tests seuls » et la version finale ?",
-   "options": [
-    "La réalité a rattrapé la théorie : tailles de perf, branches non couvertes, tests trop faibles",
-    "Le prof a changé l'énoncé en cours de route : il a fallu tout réécrire",
-    "Python a changé de version et plusieurs tests ne marchaient plus",
-    "Les tests n'ont pas évolué : ils étaient déjà complets dès le début"
-   ],
-   "why": "L'énoncé le prévoit : « vos tests ont le droit (le devoir ?) d'évoluer ».",
-   "src": "README.md:264",
-   "show": [
-    "README.md:262-272"
-   ]
-  },
-  {
-   "id": "oral-12",
-   "cat": "oral",
-   "level": 3,
-   "type": "qcm",
-   "q": "Pourquoi ne pas avoir réécrit le PLAN.md après coup ?",
-   "options": [
-    "Le plan est un rendu de la séance 1 : les écarts vont dans le RETEX",
-    "Le plan est généré automatiquement à partir du code, de la doc et des tests",
-    "Git interdit de modifier un fichier une fois qu'il a été rendu",
-    "Le plan n'avait aucun écart avec le code final : il n'a pas bougé"
-   ],
-   "why": "Le RETEX doit dire en quoi le plan initial était bon ou mauvais : il faut donc que le plan reste tel qu'il était.",
-   "src": "README.md:271",
-   "show": [
-    "README.md:269-279"
    ]
   },
   {
@@ -2982,127 +798,134 @@
   {
    "cat": "algo",
    "level": 2,
-   "type": "trou",
-   "q": "Complète le tri : on range les points de gauche à droite, puis de bas en haut.",
-   "why": "Le tuple (x, y) est comparé x d'abord, puis y en cas d'égalité. C'est ce tri qui garantit que chaque nouveau point est à droite des précédents.",
-   "src": "triangulator/domain/triangulation_algorithm.py:26",
+   "type": "saisie",
+   "q": "Combien de triangles pour les points (0,0), (4,0), (2,3) et (2,1) ? (le dernier est à l'intérieur)",
+   "why": "2n − 2 − b = 8 − 2 − 3 = 3 : un triangle avec un point à l'intérieur se coupe en 3.",
+   "src": "triangulator/domain/triangulation_algorithm.py:15",
    "show": [
-    "triangulator/domain/triangulation_algorithm.py:26-26"
+    "triangulator/domain/triangulation_algorithm.py:15-26"
    ],
-   "code": "indices.sort(key=lambda i: (points[i].___1___, points[i].___2___))",
-   "blanks": [
-    {
-     "options": [
-      "x",
-      "y",
-      "len"
-     ]
-    },
-    {
-     "options": [
-      "y",
-      "x",
-      "z"
-     ]
-    }
+   "tag": "enigme",
+   "answers": [
+    "3"
    ],
-   "id": "algo-19"
+   "verify": {
+    "cmd": "python -c \"from triangulator.domain.triangulation_algorithm import triangulate as t; from triangulator.domain.point import Point as P; print(len(t([P(0.0,0.0),P(4.0,0.0),P(2.0,3.0),P(2.0,1.0)])))\"",
+    "expect": "3"
+   },
+   "id": "algo-22"
   },
   {
-   "cat": "codec",
+   "cat": "algo",
    "level": 2,
-   "type": "trou",
-   "q": "Complète la lecture du nombre de points et de la fin des points.",
-   "why": "Le compteur est un entier positif de 4 octets (~<I~). Chaque point fait 8 octets (x et y, 4 octets chacun), donc ~fin = 4 + nombre * 8~.",
-   "src": "triangulator/domain/binary_codec.py:14",
+   "type": "ordre",
+   "q": "Remets dans l'ordre les étapes de ~triangulate~ pour un nouveau point.",
+   "why": "Les deux premières étapes se font une seule fois. Les trois dernières se répètent pour chaque point.",
+   "src": "triangulator/domain/triangulation_algorithm.py:15",
    "show": [
-    "triangulator/domain/binary_codec.py:10-20"
+    "triangulator/domain/triangulation_algorithm.py:15-42"
    ],
-   "code": "nombre = struct.unpack_from(\"___1___\", data, 0)[0]\nfin = 4 + nombre * ___2___",
-   "blanks": [
-    {
-     "options": [
-      "<I",
-      "<ff",
-      "<III",
-      "<f"
-     ]
-    },
-    {
-     "options": [
-      "8",
-      "4",
-      "12",
-      "16"
-     ]
-    }
+   "items": [
+    "Retirer les doublons",
+    "Trier les points de gauche à droite",
+    "Prendre le point suivant",
+    "Créer un triangle pour chaque arête vue et la retirer de la pile",
+    "Ajouter le point aux deux piles"
    ],
-   "id": "codec-9"
+   "id": "algo-24"
   },
   {
-   "cat": "codec",
-   "level": 3,
-   "type": "trou",
-   "q": "Complète la lecture d'un triangle dans decode_triangles.",
-   "why": "Un triangle = 3 entiers de 4 octets = 12 octets. Le ~+ 4~ saute le compteur de triangles.",
-   "src": "triangulator/domain/binary_codec.py:55",
-   "show": [
-    "triangulator/domain/binary_codec.py:44-58"
+   "id": "api-1",
+   "cat": "api",
+   "level": 1,
+   "type": "qcm",
+   "q": "Quelle est la route du Triangulator ?",
+   "options": [
+    "GET /triangulation/{pointSetId}",
+    "POST /triangulation/{pointSetId}",
+    "GET /pointset/{pointSetId}",
+    "POST /pointset/{pointSetId}"
    ],
-   "code": "a, b, c = struct.unpack_from(\"___1___\", data, debut + 4 + i * ___2___)",
-   "blanks": [
-    {
-     "options": [
-      "<III",
-      "<I",
-      "<ff",
-      "<fff"
-     ]
-    },
-    {
-     "options": [
-      "12",
-      "8",
-      "4",
-      "16"
-     ]
-    }
-   ],
-   "id": "codec-10"
-  },
-  {
-   "cat": "codec",
-   "level": 2,
-   "type": "trou",
-   "q": "Complète encode_triangles : quels formats pour le compteur et pour un triangle ?",
-   "why": "On écrit d'abord les points (comme un PointSet), puis le nombre de triangles (~<I~), puis 3 indices par triangle (~<III~).",
-   "src": "triangulator/domain/binary_codec.py:60",
-   "show": [
-    "triangulator/domain/binary_codec.py:60-65"
-   ],
-   "code": "morceaux = [encode_point_set(points), struct.pack(\"___1___\", len(triangles))]\nfor triangle in triangles:\n    morceaux.append(struct.pack(\"___2___\", triangle.a, triangle.b, triangle.c))",
-   "blanks": [
-    {
-     "options": [
-      "<I",
-      "<III",
-      "<ff",
-      "<f"
-     ]
-    },
-    {
-     "options": [
-      "<III",
-      "<I",
-      "<ff",
-      "<fff"
-     ]
-    }
-   ],
+   "why": "~/pointset/{id}~ est la route du PointSetManager, que le client du Triangulator appelle.",
+   "src": "api/point_set_manager.yml:1",
    "covers": [
-    "triangulator/domain/binary_codec.py::encode_triangles"
+    "route:POST /pointset",
+    "route:GET /pointset/{pointSetId}",
+    "route:GET /triangulation/{pointSetId}"
    ],
-   "id": "codec-11"
+   "show": [
+    "api/point_set_manager.yml:1-9"
+   ],
+   "allow": [
+    "similar"
+   ]
+  },
+  {
+   "id": "api-4",
+   "cat": "api",
+   "level": 1,
+   "type": "qcm",
+   "q": "Le PointSetManager est éteint. Que répond le Triangulator ?",
+   "options": [
+    "503, code POINT_SET_MANAGER_UNAVAILABLE",
+    "404, code POINT_SET_NOT_FOUND",
+    "500, code TRIANGULATION_FAILED",
+    "400, code INVALID_POINT_SET_ID"
+   ],
+   "why": "La connexion refusée donne une URLError, que le client transforme en PointSetManagerUnavailableError. Le plan se trompait en disant 404.",
+   "covers": [
+    "triangulator/domain/exceptions.py::PointSetManagerUnavailableError"
+   ],
+   "src": "triangulator/infrastructure/controller/triangulation_controller.py:35",
+   "show": [
+    "triangulator/infrastructure/controller/triangulation_controller.py:24-40"
+   ]
+  },
+  {
+   "id": "api-6",
+   "cat": "api",
+   "level": 2,
+   "type": "qcm",
+   "q": "Le PointSetManager répond 200 mais avec des octets invalides. Que répond le Triangulator ?",
+   "options": [
+    "500, code TRIANGULATION_FAILED",
+    "503, code POINT_SET_MANAGER_UNAVAILABLE",
+    "400, code INVALID_POINT_SET_ID",
+    "404, code POINT_SET_NOT_FOUND"
+   ],
+   "why": "Décision du projet : le yml ne prévoit pas de cas plus précis. Le service transforme InvalidBinaryFormatError en TriangulationError.",
+   "covers": [
+    "triangulator/domain/exceptions.py::InvalidBinaryFormatError",
+    "triangulator/domain/exceptions.py::TriangulationError"
+   ],
+   "src": "triangulator/infrastructure/controller/triangulation_controller.py:37",
+   "show": [
+    "triangulator/infrastructure/controller/triangulation_controller.py:24-40"
+   ]
+  },
+  {
+   "id": "code-10",
+   "cat": "api",
+   "level": 2,
+   "type": "qcm",
+   "q": "Que fait cette ligne ?",
+   "options": [
+    "Elle déclare une route GET : ce qui est entre <> est passé à la fonction dessous",
+    "Elle lance le serveur Flask sur le port donné dans le texte de la route, au démarrage",
+    "Elle importe la fonction get_triangulation depuis un autre fichier du projet Flask",
+    "Elle crée un test qui appelle la route /triangulation/..."
+   ],
+   "code": "@app.get(\"/triangulation/<point_set_id>\")",
+   "why": "C'est un décorateur, comme une annotation Java (@GetMapping). La fonction est définie dans ~create_app~ pour pouvoir utiliser ~service~.",
+   "src": "triangulator/infrastructure/controller/triangulation_controller.py:23",
+   "covers": [
+    "route:GET /triangulation/{pointSetId}",
+    "triangulator/infrastructure/controller/triangulation_controller.py::create_app"
+   ],
+   "show": [
+    "triangulator/infrastructure/controller/triangulation_controller.py:19-42",
+    "triangulator/main.py:17-20"
+   ]
   },
   {
    "cat": "api",
@@ -3134,7 +957,10 @@
      ]
     }
    ],
-   "id": "api-13"
+   "id": "api-13",
+   "covers": [
+    "triangulator/infrastructure/client/point_set_manager_client.py::PointSetManagerClient.get_point_set"
+   ]
   },
   {
    "cat": "api",
@@ -3199,120 +1025,87 @@
    "id": "api-15"
   },
   {
-   "cat": "archi",
+   "cat": "api",
    "level": 2,
-   "type": "trou",
-   "q": "Complète la conversion d'erreur dans le service.",
-   "why": "Le codec lève InvalidBinaryFormatError. Le service la transforme en TriangulationError, que le controller traduit en réponse 500.",
-   "src": "triangulator/application/service/triangulation_service.py:24",
+   "type": "saisie",
+   "q": "Le PointSetManager répond une erreur HTTP 500. Quelle exception le client lève-t-il ? (son nom)",
+   "why": "Seul le 404 devient « introuvable ». Toute autre erreur HTTP devient « indisponible », ce que le controller traduit en 503.",
+   "src": "triangulator/infrastructure/client/point_set_manager_client.py:25",
    "show": [
-    "triangulator/application/service/triangulation_service.py:23-26",
-    "triangulator/infrastructure/controller/triangulation_controller.py:37-38"
+    "triangulator/infrastructure/client/point_set_manager_client.py:25-29"
    ],
-   "code": "try:\n    points = decode_point_set(data)\nexcept ___1___ as error:\n    raise ___2___(\"PointSet recu invalide\") from error",
-   "blanks": [
-    {
-     "options": [
-      "InvalidBinaryFormatError",
-      "TriangulationError",
-      "ValueError",
-      "KeyError"
-     ]
-    },
-    {
-     "options": [
-      "TriangulationError",
-      "InvalidBinaryFormatError",
-      "PointSetNotFoundError",
-      "ValueError"
-     ]
-    }
+   "tag": "enigme",
+   "answers": [
+    "PointSetManagerUnavailableError"
    ],
-   "covers": [
-    "triangulator/application/service/triangulation_service.py::TriangulationService",
-    "triangulator/application/service/triangulation_service.py::TriangulationService.triangulate"
-   ],
-   "id": "archi-13"
+   "verify": {
+    "cmd": "python - <<'EOF'\nfrom unittest.mock import patch\nfrom urllib.error import HTTPError\nimport triangulator.infrastructure.client.point_set_manager_client as m\nwith patch.object(m, 'urlopen', side_effect=HTTPError('u', 500, 'x', None, None)):\n    try:\n        m.PointSetManagerClient('http://x').get_point_set('1')\n    except Exception as e:\n        print(type(e).__name__)\nEOF",
+    "expect": "PointSetManagerUnavailableError"
+   },
+   "id": "api-18"
   },
   {
-   "cat": "outils",
-   "level": 1,
-   "type": "trou",
-   "q": "Complète la fin de main.py : quand le serveur se lance-t-il, et sur quel port ?",
-   "why": "Ce bloc ne s'exécute que si on lance le fichier directement (~python -m triangulator.main~), pas quand un test l'importe. Le PointSetManager, lui, est attendu sur le port 5000.",
-   "src": "triangulator/main.py:20",
+   "cat": "api",
+   "level": 2,
+   "type": "ordre",
+   "q": "Remets dans l'ordre ce qui se passe quand le PointSetManager est éteint.",
+   "why": "L'erreur de réseau devient une erreur du projet (client), puis une réponse HTTP (controller). Aucune couche ne laisse passer l'erreur brute.",
+   "src": "triangulator/infrastructure/client/point_set_manager_client.py:23",
    "show": [
-    "triangulator/main.py:20-21"
+    "triangulator/infrastructure/client/point_set_manager_client.py:19-28",
+    "triangulator/infrastructure/controller/triangulation_controller.py:35-36"
    ],
-   "code": "if __name__ == \"___1___\":\n    app.run(port=___2___)",
-   "blanks": [
-    {
-     "options": [
-      "__main__",
-      "main",
-      "__init__",
-      "__app__"
-     ]
-    },
-    {
-     "options": [
-      "8000",
-      "5000",
-      "80",
-      "8080"
-     ]
-    }
+   "items": [
+    "Le client appelle urlopen",
+    "urlopen lève une URLError",
+    "Le client lève PointSetManagerUnavailableError",
+    "Le controller attrape cette erreur",
+    "Le controller répond 503 avec un JSON"
    ],
-   "id": "outils-14"
+   "id": "api-19"
   },
   {
+   "id": "tests-8",
    "cat": "tests",
-   "level": 1,
-   "type": "trou",
-   "q": "Complète ce test d'erreur.",
-   "why": "~pytest.raises(X)~ est l'équivalent de ~assertThrows~ : le test réussit seulement si l'exception X est levée.",
-   "src": "tests/domain/test_binary_codec.py:62",
+   "level": 3,
+   "type": "qcm",
+   "q": "Pourquoi ne teste-t-on pas les triangles exacts d'un carré ?",
+   "options": [
+    "Deux réponses justes (2 diagonales) : on vérifie nombre et aire",
+    "Le résultat de triangulate change à chaque appel : il dépend d'un tirage aléatoire",
+    "Un Triangle ne peut pas être comparé : il n'a pas d'égalité",
+    "Calculer la bonne réponse à la main est impossible avec 4 points"
+   ],
+   "why": "Tester les triangles exacts figerait l'implémentation : le test casserait en changeant d'algo, même avec un résultat correct.",
+   "src": "triangulator/domain/triangle.py:9",
+   "covers": [
+    "triangulator/domain/triangle.py::Triangle"
+   ],
    "show": [
-    "tests/domain/test_binary_codec.py:58-63"
-   ],
-   "code": "with pytest.___1___(InvalidBinaryFormatError):\n    decode_point_set(b\"\\x01\\x00\")",
-   "blanks": [
-    {
-     "options": [
-      "raises",
-      "fails",
-      "throws",
-      "expects"
-     ]
-    }
-   ],
-   "id": "tests-22"
+    "triangulator/domain/triangle.py:9-14",
+    "triangulator/domain/binary_codec.py:1-3"
+   ]
   },
   {
+   "id": "tests-14",
    "cat": "tests",
    "level": 2,
-   "type": "trou",
-   "q": "Complète la mise en place du faux client.",
-   "why": "~side_effect~ avec une exception = le faux lève cette exception quand on l'appelle (comme ~thenThrow~ de Mockito). ~return_value~ servirait à renvoyer une valeur.",
-   "src": "tests/application/service/test_triangulation_service.py:41",
-   "show": [
-    "tests/application/service/test_triangulation_service.py:37-44"
+   "type": "qcm",
+   "q": "Que mesurent les 3 tests de perf ?",
+   "options": [
+    "Le temps d'encodage, de décodage et de triangulation, pour des jeux de 1 000 à 100 000 points",
+    "La mémoire maximale utilisée par le serveur Flask pendant 100 000 requêtes d'affilée",
+    "Le nombre de requêtes par seconde que le Triangulator peut traiter",
+    "La couverture de code obtenue avec les gros jeux de points"
    ],
-   "code": "client = MagicMock()\nclient.get_point_set.___1___ = PointSetNotFoundError()\nservice = TriangulationService(client)\nwith pytest.raises(PointSetNotFoundError):\n    service.triangulate(POINT_SET_ID)",
-   "blanks": [
-    {
-     "options": [
-      "side_effect",
-      "return_value",
-      "raises",
-      "effect"
-     ]
-    }
+   "why": "Limites : 1 s, 1 s et 10 s. Le but est de repérer un gros problème, pas de chasser les millisecondes.",
+   "src": "tests/perf/test_performance.py:55",
+   "show": [
+    "tests/perf/test_performance.py:55-65"
    ],
    "covers": [
-    "tests/application/service/test_triangulation_service.py"
-   ],
-   "id": "tests-23"
+    "tests/perf/test_performance.py"
+   ]
   },
   {
    "cat": "tests",
@@ -3344,493 +1137,6 @@
     }
    ],
    "id": "tests-24"
-  },
-  {
-   "cat": "tests",
-   "level": 1,
-   "type": "trou",
-   "q": "Complète l'étiquette qui permet d'exclure ce test de make unit_test.",
-   "why": "Le marker ~perf~ est déclaré dans pyproject.toml. ~make unit_test~ lance ~-m \"not perf\"~, et ~make perf_test~ lance ~-m perf~.",
-   "src": "tests/perf/test_performance.py:27",
-   "show": [
-    "tests/perf/test_performance.py:26-28"
-   ],
-   "code": "@pytest.mark.___1___\ndef test_encode_point_set():",
-   "blanks": [
-    {
-     "options": [
-      "perf",
-      "slow",
-      "skip",
-      "unit"
-     ]
-    }
-   ],
-   "id": "tests-25"
-  },
-  {
-   "cat": "tests",
-   "level": 2,
-   "type": "trou",
-   "q": "Complète les deux vérifications du test de la grille 3×3.",
-   "why": "9 points dont 8 sur le bord : 2×9 − 2 − 8 = 8 triangles. La grille couvre un carré de 2×2, donc l'aire totale est 4.",
-   "src": "tests/domain/test_triangulation_algorithm.py:90",
-   "show": [
-    "tests/domain/test_triangulation_algorithm.py:90-101"
-   ],
-   "code": "assert len(triangles) == ___1___\nassert aire_totale(points, triangles) == ___2___",
-   "blanks": [
-    {
-     "options": [
-      "8",
-      "9",
-      "4",
-      "16"
-     ]
-    },
-    {
-     "options": [
-      "4.0",
-      "8.0",
-      "9.0",
-      "2.0"
-     ]
-    }
-   ],
-   "id": "tests-26"
-  },
-  {
-   "cat": "outils",
-   "level": 1,
-   "type": "trou",
-   "q": "Complète le Makefile : à partir de quel pourcentage de couverture la commande échoue-t-elle ?",
-   "why": "C'est le seuil choisi dans le plan : des tests utiles plutôt que 100 %. La couverture réelle est de 99 %.",
-   "src": "Makefile:12",
-   "show": [
-    "Makefile:10-13"
-   ],
-   "code": "coverage run --source=triangulator -m pytest -m \"not perf\"\ncoverage report -m --fail-under=___1___",
-   "blanks": [
-    {
-     "options": [
-      "80",
-      "100",
-      "50",
-      "90"
-     ]
-    }
-   ],
-   "id": "outils-15"
-  },
-  {
-   "cat": "outils",
-   "level": 1,
-   "type": "trou",
-   "q": "Complète la configuration de pytest.",
-   "why": "pytest cherche les tests dans ~tests/~, et ~pythonpath = [\".\"]~ ajoute la racine du projet au chemin d'import (pour que ~from triangulator...~ marche).",
-   "src": "pyproject.toml:12",
-   "show": [
-    "pyproject.toml:12-16"
-   ],
-   "code": "[tool.pytest.ini_options]\ntestpaths = [\"___1___\"]\npythonpath = [\"___2___\"]",
-   "blanks": [
-    {
-     "options": [
-      "tests",
-      "test",
-      "src",
-      "triangulator"
-     ]
-    },
-    {
-     "options": [
-      ".",
-      "src",
-      "tests",
-      ".."
-     ]
-    }
-   ],
-   "id": "outils-16"
-  },
-  {
-   "cat": "archi",
-   "level": 1,
-   "type": "trou",
-   "q": "Complète la classe Point : que faut-il écrire pour qu'on ne puisse plus modifier x et y ?",
-   "why": "~frozen=True~ rend l'objet immuable (comme un record Java) et permet de le mettre dans un ~set~, ce que fait l'algorithme pour retirer les doublons.",
-   "src": "triangulator/domain/point.py:10",
-   "show": [
-    "triangulator/domain/point.py:9-14"
-   ],
-   "code": "@dataclass(___1___=True)\nclass Point:\n    \"\"\"Un point en 2D.\"\"\"\n\n    x: float\n    y: float",
-   "blanks": [
-    {
-     "options": [
-      "frozen",
-      "slots",
-      "order",
-      "readonly"
-     ]
-    }
-   ],
-   "id": "archi-14"
-  },
-  {
-   "cat": "archi",
-   "level": 1,
-   "type": "trou",
-   "q": "Complète la classe Triangle : quel est le type de ses trois champs ?",
-   "why": "Un Triangle ne contient pas de points mais les indices de ses sommets : c'est ce que contient le format binaire.",
-   "src": "triangulator/domain/triangle.py:9",
-   "show": [
-    "triangulator/domain/triangle.py:8-14",
-    "triangulator/domain/triangulation_algorithm.py:34-34"
-   ],
-   "code": "@dataclass(frozen=True)\nclass Triangle:\n    \"\"\"Un triangle, defini par les indices de ses 3 sommets.\"\"\"\n\n    a: ___1___\n    b: int\n    c: int",
-   "blanks": [
-    {
-     "options": [
-      "int",
-      "float",
-      "Point",
-      "str"
-     ]
-    }
-   ],
-   "id": "archi-15"
-  },
-  {
-   "cat": "codec",
-   "level": 2,
-   "type": "trou",
-   "q": "Complète la vérification des octets en trop dans decode_point_set.",
-   "why": "~fin~ est la position où les points se terminent. Si elle n'est pas égale à la taille des données, il reste des octets : on refuse.",
-   "src": "triangulator/domain/binary_codec.py:27",
-   "show": [
-    "triangulator/domain/binary_codec.py:27-32"
-   ],
-   "code": "points, fin = lire_points(data)\nif fin ___1___ len(data):\n    raise InvalidBinaryFormatError(\"il y a des bytes en trop\")\nreturn points",
-   "blanks": [
-    {
-     "options": [
-      "!=",
-      "==",
-      "<",
-      ">"
-     ]
-    }
-   ],
-   "id": "codec-12"
-  },
-  {
-   "cat": "api",
-   "level": 2,
-   "type": "trou",
-   "q": "Complète l'appel au PointSetManager : combien de secondes le client attend-il au maximum ?",
-   "why": "Au bout de 5 secondes, une ~TimeoutError~ est levée : le client la traduit en indisponibilité (503). Sans timeout, un PointSetManager lent bloquerait tout.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:23",
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:19-28"
-   ],
-   "code": "return urlopen(url, timeout=___1___).read()",
-   "blanks": [
-    {
-     "options": [
-      "5",
-      "30",
-      "0",
-      "1"
-     ]
-    }
-   ],
-   "id": "api-16"
-  },
-  {
-   "cat": "outils",
-   "level": 1,
-   "type": "trou",
-   "q": "Complète l'adresse par défaut du PointSetManager dans main.py.",
-   "why": "Le Triangulator écoute sur le port 8000 et cherche le PointSetManager sur le 5000. On peut changer l'adresse avec la variable d'environnement.",
-   "src": "triangulator/main.py:16",
-   "show": [
-    "triangulator/main.py:15-19"
-   ],
-   "code": "POINT_SET_MANAGER_URL = os.environ.get(\"POINT_SET_MANAGER_URL\", \"___1___\")",
-   "blanks": [
-    {
-     "options": [
-      "http://localhost:5000",
-      "http://localhost:8000",
-      "http://127.0.0.1",
-      "https://example.com"
-     ]
-    }
-   ],
-   "id": "outils-17"
-  },
-  {
-   "cat": "tests",
-   "level": 2,
-   "type": "trou",
-   "q": "Complète les trois tailles du test de perf : jusqu'où va-t-on ?",
-   "why": "On mesure 1 000, 10 000 et 100 000 points avec des limites larges (1 s, 1 s et 10 s) : le but est de repérer un gros problème.",
-   "src": "tests/perf/test_performance.py:29",
-   "show": [
-    "tests/perf/test_performance.py:55-64"
-   ],
-   "code": "for count in [1000, 10000, ___1___]:",
-   "blanks": [
-    {
-     "options": [
-      "100000",
-      "1000000",
-      "50000",
-      "20000"
-     ]
-    }
-   ],
-   "id": "tests-27"
-  },
-  {
-   "cat": "binaire",
-   "level": 2,
-   "type": "saisie",
-   "q": "Un PointSet contient 5 points. Combien d'octets fait-il ?",
-   "why": "4 octets de compteur + 5 × 8 octets = 44.",
-   "src": "triangulator/domain/binary_codec.py:35",
-   "show": [
-    "triangulator/domain/binary_codec.py:35-41"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "44"
-   ],
-   "verify": {
-    "cmd": "python -c \"from triangulator.domain.binary_codec import encode_point_set as e; from triangulator.domain.point import Point as P; print(len(e([P(1.0,2.0)]*5)))\"",
-    "expect": "44"
-   },
-   "id": "binaire-13"
-  },
-  {
-   "cat": "binaire",
-   "level": 2,
-   "type": "saisie",
-   "q": "Écris en hexadécimal les 4 octets de ~struct.pack(\"<I\", 258)~ (séparés par des espaces).",
-   "why": "258 = 0x0102. Le ~<~ écrit le petit bout d'abord : 02 01 00 00. Essaie dans l'onglet Labo.",
-   "src": "triangulator/domain/binary_codec.py:37",
-   "show": [
-    "triangulator/domain/binary_codec.py:35-41"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "02 01 00 00"
-   ],
-   "verify": {
-    "cmd": "python -c \"import struct; print(struct.pack('<I', 258).hex(' '))\"",
-    "expect": "02 01 00 00"
-   },
-   "id": "binaire-15"
-  },
-  {
-   "cat": "binaire",
-   "level": 3,
-   "type": "saisie",
-   "q": "Écris en hexadécimal les 4 octets du nombre décimal 1.0 (un float, format ~<f~).",
-   "why": "1.0 s'écrit 3f 80 00 00 en mémoire « gros bout d'abord ». Avec ~<~ (petit bout d'abord), on l'écrit à l'envers : 00 00 80 3f. Tu le vois dans la Fiche.",
-   "src": "triangulator/domain/binary_codec.py:39",
-   "show": [
-    "triangulator/domain/binary_codec.py:35-41"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "00 00 80 3f"
-   ],
-   "verify": {
-    "cmd": "python -c \"import struct; print(struct.pack('<f', 1.0).hex(' '))\"",
-    "expect": "00 00 80 3f"
-   },
-   "id": "binaire-16"
-  },
-  {
-   "cat": "binaire",
-   "level": 2,
-   "type": "saisie",
-   "q": "Que renvoie ~decode_point_set(struct.pack(\"<Iff\", 1, 0.5, 2.0))~ ? (écris le résultat comme Python l'affiche)",
-   "why": "Un compteur à 1, puis un point (0.5, 2.0). Le résultat est une liste d'un Point.",
-   "src": "triangulator/domain/binary_codec.py:27",
-   "show": [
-    "triangulator/domain/binary_codec.py:27-32"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "[Point(x=0.5, y=2.0)]"
-   ],
-   "verify": {
-    "cmd": "python -c \"import struct; from triangulator.domain.binary_codec import decode_point_set as d; print(d(struct.pack('<Iff', 1, 0.5, 2.0)))\"",
-    "expect": "[Point(x=0.5, y=2.0)]"
-   },
-   "id": "binaire-17"
-  },
-  {
-   "cat": "codec",
-   "level": 2,
-   "type": "saisie",
-   "q": "Que renvoie ~decode_point_set(b\"\\x00\\x00\\x00\\x00\")~ ?",
-   "why": "4 octets valant 0 : un PointSet vide, ce qui est valide. Le résultat est une liste vide, pas une erreur.",
-   "src": "triangulator/domain/binary_codec.py:27",
-   "show": [
-    "triangulator/domain/binary_codec.py:27-32"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "[]"
-   ],
-   "verify": {
-    "cmd": "python -c \"from triangulator.domain.binary_codec import decode_point_set as d; print(d(b'\\x00\\x00\\x00\\x00'))\"",
-    "expect": "[]"
-   },
-   "id": "codec-13"
-  },
-  {
-   "cat": "codec",
-   "level": 2,
-   "type": "saisie",
-   "q": "Un binaire annonce 3 points (~03 00 00 00~) mais ne contient que 8 octets de points. Quelle exception est levée ? (son nom)",
-   "why": "~lire_points~ vérifie la taille avant la boucle : il faut 4 + 3 × 8 = 28 octets, il n'y en a que 12.",
-   "src": "triangulator/domain/binary_codec.py:17",
-   "show": [
-    "triangulator/domain/binary_codec.py:10-20"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "InvalidBinaryFormatError"
-   ],
-   "verify": {
-    "cmd": "python - <<'EOF'\nimport struct\nfrom triangulator.domain.binary_codec import decode_point_set\ntry:\n    decode_point_set(struct.pack('<Iff', 3, 1.0, 2.0))\nexcept Exception as e:\n    print(type(e).__name__)\nEOF",
-    "expect": "InvalidBinaryFormatError"
-   },
-   "id": "codec-14"
-  },
-  {
-   "cat": "algo",
-   "level": 1,
-   "type": "saisie",
-   "q": "Combien de triangles renvoie ~triangulate~ pour les points (0,0), (1,1) et (2,2) ?",
-   "why": "Les trois points sont alignés : le produit vectoriel vaut toujours 0, donc aucun triangle (pas de triangle plat).",
-   "src": "triangulator/domain/triangulation_algorithm.py:6",
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:6-12"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "0"
-   ],
-   "verify": {
-    "cmd": "python -c \"from triangulator.domain.triangulation_algorithm import triangulate as t; from triangulator.domain.point import Point as P; print(len(t([P(0.0,0.0),P(1.0,1.0),P(2.0,2.0)])))\"",
-    "expect": "0"
-   },
-   "id": "algo-20"
-  },
-  {
-   "cat": "algo",
-   "level": 2,
-   "type": "saisie",
-   "q": "Combien de triangles pour un rectangle de 3 colonnes × 2 lignes de points (6 points : x = 0, 1, 2 et y = 0, 1) ?",
-   "why": "2n − 2 − b = 12 − 2 − 6 = 4 : les 6 points sont tous sur le bord.",
-   "src": "tests/domain/test_triangulation_algorithm.py:90",
-   "show": [
-    "tests/domain/test_triangulation_algorithm.py:90-101"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "4"
-   ],
-   "verify": {
-    "cmd": "python -c \"from triangulator.domain.triangulation_algorithm import triangulate as t; from triangulator.domain.point import Point as P; print(len(t([P(float(x),float(y)) for x in range(3) for y in range(2)])))\"",
-    "expect": "4"
-   },
-   "id": "algo-21"
-  },
-  {
-   "cat": "algo",
-   "level": 2,
-   "type": "saisie",
-   "q": "Combien de triangles pour les points (0,0), (4,0), (2,3) et (2,1) ? (le dernier est à l'intérieur)",
-   "why": "2n − 2 − b = 8 − 2 − 3 = 3 : un triangle avec un point à l'intérieur se coupe en 3.",
-   "src": "triangulator/domain/triangulation_algorithm.py:15",
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:15-26"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "3"
-   ],
-   "verify": {
-    "cmd": "python -c \"from triangulator.domain.triangulation_algorithm import triangulate as t; from triangulator.domain.point import Point as P; print(len(t([P(0.0,0.0),P(4.0,0.0),P(2.0,3.0),P(2.0,1.0)])))\"",
-    "expect": "3"
-   },
-   "id": "algo-22"
-  },
-  {
-   "cat": "algo",
-   "level": 2,
-   "type": "saisie",
-   "q": "On donne 4 points : A, A, A et B (A trois fois le même point). Combien de triangles ?",
-   "why": "Après retrait des doublons il reste 2 points distincts : moins de 3 points, donc aucun triangle.",
-   "src": "triangulator/domain/triangulation_algorithm.py:19",
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:18-25"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "0"
-   ],
-   "verify": {
-    "cmd": "python -c \"from triangulator.domain.triangulation_algorithm import triangulate as t; from triangulator.domain.point import Point as P; print(len(t([P(0.0,0.0),P(0.0,0.0),P(0.0,0.0),P(1.0,1.0)])))\"",
-    "expect": "0"
-   },
-   "id": "algo-23"
-  },
-  {
-   "cat": "api",
-   "level": 1,
-   "type": "saisie",
-   "q": "Le client appelle GET /triangulation/abc. Quel code HTTP reçoit-il ?",
-   "why": "« abc » n'est pas un UUID : le controller répond 400 avant d'appeler le service.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:27",
-   "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:26-29"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "400"
-   ],
-   "verify": {
-    "cmd": "python -c \"from unittest.mock import MagicMock; from triangulator.infrastructure.controller.triangulation_controller import create_app; print(create_app(MagicMock()).test_client().get('/triangulation/abc').status_code)\"",
-    "expect": "400"
-   },
-   "id": "api-17"
-  },
-  {
-   "cat": "api",
-   "level": 2,
-   "type": "saisie",
-   "q": "Le PointSetManager répond une erreur HTTP 500. Quelle exception le client lève-t-il ? (son nom)",
-   "why": "Seul le 404 devient « introuvable ». Toute autre erreur HTTP devient « indisponible », ce que le controller traduit en 503.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:25",
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:25-29"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "PointSetManagerUnavailableError"
-   ],
-   "verify": {
-    "cmd": "python - <<'EOF'\nfrom unittest.mock import patch\nfrom urllib.error import HTTPError\nimport triangulator.infrastructure.client.point_set_manager_client as m\nwith patch.object(m, 'urlopen', side_effect=HTTPError('u', 500, 'x', None, None)):\n    try:\n        m.PointSetManagerClient('http://x').get_point_set('1')\n    except Exception as e:\n        print(type(e).__name__)\nEOF",
-    "expect": "PointSetManagerUnavailableError"
-   },
-   "id": "api-18"
   },
   {
    "cat": "tests",
@@ -3888,33 +1194,6 @@
    "cat": "tests",
    "level": 3,
    "type": "qcm",
-   "q": "Dans le client HTTP, je remplace ~if error.code == 404:~ par ~== 400:~. Quel test de tests/infrastructure/client/test_point_set_manager_client.py échoue ?",
-   "why": "Le test « introuvable » envoie une vraie HTTPError 404 et attend PointSetNotFoundError. Le test 503, lui, attend « indisponible » et continue donc de passer.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:26",
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:25-29",
-    "tests/infrastructure/client/test_point_set_manager_client.py:37-47"
-   ],
-   "tag": "bug",
-   "options": [
-    "test_get_point_set_introuvable",
-    "test_get_point_set_erreur_503",
-    "test_get_point_set_ok",
-    "test_get_point_set_connexion_impossible"
-   ],
-   "verify": {
-    "cmd": "python {{SCRIPTS}}/mutate.py --root {{ROOT}} --file triangulator/infrastructure/client/point_set_manager_client.py --old 'if error.code == 404:' --new 'if error.code == 400:' --cmd 'python -m pytest -m \"not perf\" -q -p no:cacheprovider' --report names | sed 's/.*:://'",
-    "expect": "test_get_point_set_introuvable"
-   },
-   "covers": [
-    "tests/infrastructure/client/test_point_set_manager_client.py"
-   ],
-   "id": "tests-30"
-  },
-  {
-   "cat": "tests",
-   "level": 3,
-   "type": "qcm",
    "q": "Dans ~TriangulationService~, je remplace ~raise TriangulationError(...) from error~ par ~raise error~. Quel test de tests/application/service/test_triangulation_service.py échoue ?",
    "why": "Sans la conversion, l'erreur du codec remonterait telle quelle : le test « corrompu » attend une TriangulationError (qui donne une réponse 500).",
    "src": "triangulator/application/service/triangulation_service.py:26",
@@ -3959,106 +1238,6 @@
     "expect": "4"
    },
    "id": "tests-32"
-  },
-  {
-   "cat": "archi",
-   "level": 1,
-   "type": "ordre",
-   "q": "Remets dans l'ordre le chemin d'une requête GET /triangulation/{id}.",
-   "why": "Controller (infrastructure) puis service (application) puis client (infrastructure) puis codec et algorithme (domain), puis le chemin du retour.",
-   "src": "triangulator/application/service/triangulation_service.py:18",
-   "show": [
-    "triangulator/application/service/triangulation_service.py:18-29"
-   ],
-   "items": [
-    "Le controller vérifie que l'id est un UUID",
-    "Le service demande le PointSet au client",
-    "Le client HTTP appelle le PointSetManager",
-    "Le codec décode les octets en liste de Point",
-    "L'algorithme calcule la liste de Triangle",
-    "Le codec encode la réponse et le controller renvoie 200"
-   ],
-   "covers": [
-    "triangulator/application/service/triangulation_service.py::TriangulationService",
-    "triangulator/application/service/triangulation_service.py::TriangulationService.triangulate"
-   ],
-   "id": "archi-16"
-  },
-  {
-   "cat": "algo",
-   "level": 2,
-   "type": "ordre",
-   "q": "Remets dans l'ordre les étapes de ~triangulate~ pour un nouveau point.",
-   "why": "Les deux premières étapes se font une seule fois. Les trois dernières se répètent pour chaque point.",
-   "src": "triangulator/domain/triangulation_algorithm.py:15",
-   "show": [
-    "triangulator/domain/triangulation_algorithm.py:15-42"
-   ],
-   "items": [
-    "Retirer les doublons",
-    "Trier les points de gauche à droite",
-    "Prendre le point suivant",
-    "Créer un triangle pour chaque arête vue et la retirer de la pile",
-    "Ajouter le point aux deux piles"
-   ],
-   "id": "algo-24"
-  },
-  {
-   "cat": "binaire",
-   "level": 1,
-   "type": "ordre",
-   "q": "Remets dans l'ordre le contenu d'un Triangles.",
-   "why": "Un Triangles commence exactement comme un PointSet, puis ajoute les triangles. Tu peux le voir octet par octet dans la Fiche.",
-   "src": "triangulator/domain/binary_codec.py:60",
-   "show": [
-    "triangulator/domain/binary_codec.py:60-65"
-   ],
-   "items": [
-    "Nombre de points (4 octets)",
-    "Les points : x puis y (8 octets chacun)",
-    "Nombre de triangles (4 octets)",
-    "Les triangles : 3 indices (12 octets chacun)"
-   ],
-   "id": "binaire-18"
-  },
-  {
-   "cat": "api",
-   "level": 2,
-   "type": "ordre",
-   "q": "Remets dans l'ordre ce qui se passe quand le PointSetManager est éteint.",
-   "why": "L'erreur de réseau devient une erreur du projet (client), puis une réponse HTTP (controller). Aucune couche ne laisse passer l'erreur brute.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:23",
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:19-28",
-    "triangulator/infrastructure/controller/triangulation_controller.py:35-36"
-   ],
-   "items": [
-    "Le client appelle urlopen",
-    "urlopen lève une URLError",
-    "Le client lève PointSetManagerUnavailableError",
-    "Le controller attrape cette erreur",
-    "Le controller répond 503 avec un JSON"
-   ],
-   "id": "api-19"
-  },
-  {
-   "cat": "outils",
-   "level": 2,
-   "type": "ordre",
-   "q": "Remets dans l'ordre la démarche suivie pour ce projet.",
-   "why": "C'est la démarche « test first » demandée par l'énoncé. Les tests ont ensuite évolué pendant l'implémentation.",
-   "src": "README.md:259",
-   "show": [
-    "README.md:268-275"
-   ],
-   "items": [
-    "Écrire le plan de tests (PLAN.md)",
-    "Écrire les tests avec des fonctions vides qui échouent",
-    "Implémenter jusqu'à ce que les tests passent",
-    "Lancer lint, couverture et documentation",
-    "Écrire le RETEX"
-   ],
-   "id": "outils-18"
   },
   {
    "cat": "tests",
@@ -4115,7 +1294,7 @@
     "triangulator/application/service/triangulation_service.py:23-26"
    ],
    "options": [
-    "Un binaire invalide venant du PointSetManager devient une TriangulationError (réponse 500)",
+    "Un binaire invalide devient une TriangulationError (réponse 500)",
     "Un PointSet vide doit renvoyer une liste de triangles vide sans erreur",
     "Un PointSetManager éteint doit être signalé par une erreur 503 au client",
     "Un id mal formé doit être refusé avant tout appel au PointSetManager"
@@ -4158,7 +1337,7 @@
     "tests/domain/test_binary_codec.py:122-128"
    ],
    "options": [
-    "Chacun vérifie une condition distincte du codec : sans l'un des deux, une erreur passerait inaperçue",
+    "Chacun vérifie une condition distincte : sans l'un, une erreur passerait",
     "Le premier teste le décodage et le second teste l'encodage des octets en trop",
     "L'un des deux est un doublon qu'on a oublié de supprimer dans les tests",
     "Les Triangles utilisent un format différent du PointSet pour ces octets"
@@ -4180,10 +1359,10 @@
     "tests/domain/test_triangulation_algorithm.py:54-59"
    ],
    "options": [
-    "Moins de 3 points, points alignés, point en double et points dans le désordre",
+    "Moins de 3 points, alignés, doublon, désordre",
     "Seulement les coordonnées négatives et les très grandes valeurs",
     "Seulement les erreurs de format binaire des Triangles",
-    "Les temps de calcul pour 100 000 points"
+    "Les temps de calcul de l'algorithme pour 100 000 points"
    ],
    "covers": [
     "tests/domain/test_triangulation_algorithm.py"
@@ -4191,183 +1370,268 @@
    "id": "tests-38"
   },
   {
-   "cat": "archi",
-   "level": 2,
-   "type": "qcm",
-   "q": "Dans ~TriangulationService.triangulate~, quelle erreur du client remonte sans être transformée ?",
-   "why": "Seule l'erreur du codec est convertie par le service. Les erreurs du client (introuvable, indisponible) traversent le service et sont traduites en codes HTTP par le controller.",
-   "src": "triangulator/application/service/triangulation_service.py:21",
-   "show": [
-    "triangulator/application/service/triangulation_service.py:18-29",
-    "triangulator/infrastructure/controller/triangulation_controller.py:33-34"
-   ],
-   "options": [
-    "PointSetNotFoundError : le controller la transforme ensuite en 404",
-    "InvalidBinaryFormatError : le controller la transforme en 500",
-    "TriangulationError : levée par le client HTTP dès que urlopen échoue",
-    "ValueError : levée par uuid dans le service"
-   ],
-   "covers": [
-    "triangulator/application/service/triangulation_service.py::TriangulationService",
-    "triangulator/application/service/triangulation_service.py::TriangulationService.triangulate"
-   ],
-   "id": "archi-17"
-  },
-  {
-   "cat": "archi",
+   "id": "outils-1",
+   "cat": "outils",
    "level": 1,
    "type": "qcm",
-   "q": "Que reçoit le constructeur de ~PointSetManagerClient~ ?",
-   "why": "~main.py~ lit la variable POINT_SET_MANAGER_URL (par défaut http://localhost:5000) et la donne au client, qui s'en sert pour construire ~base_url/pointset/id~.",
-   "src": "triangulator/infrastructure/client/point_set_manager_client.py:15",
-   "show": [
-    "triangulator/infrastructure/client/point_set_manager_client.py:12-18",
-    "triangulator/main.py:16-18"
-   ],
+   "q": "Que lance ~make unit_test~ ?",
    "options": [
-    "L'adresse de base du PointSetManager (base_url), donnée par main.py",
-    "Le PointSetID de l'ensemble de points à récupérer",
-    "Le délai d'attente maximum en secondes avant d'abandonner",
-    "La liste des points à envoyer au PointSetManager"
+    "Tous les tests sauf ceux de perf",
+    "Seulement les tests de perf",
+    "La documentation",
+    "Ruff"
+   ],
+   "why": "Les cibles du Makefile imposées par l'énoncé : ~make unit_test~ lance tout sauf la perf, ~make perf_test~ lance seulement les 3 tests de perf (avec -s pour voir les temps), ~make test~ lance les deux.",
+   "src": "Makefile:4",
+   "covers": [
+    "make:unit_test"
+   ],
+   "show": [
+    "Makefile:2-12"
+   ]
+  },
+  {
+   "id": "outils-2",
+   "cat": "outils",
+   "level": 1,
+   "type": "qcm",
+   "q": "Quand ~make coverage~ échoue-t-il ?",
+   "options": [
+    "Si la couverture est sous 80 % ou si au moins un des tests unitaires échoue",
+    "Si ruff trouve une erreur de style dans le code",
+    "Si le dossier htmlcov existe déjà avant le lancement de la commande",
+    "Si un test de perf dépasse sa limite de temps"
+   ],
+   "why": "~--fail-under=80~ est dans le Makefile : c'est comme une quality gate Sonar. Le résultat réel est 99 %.",
+   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
+   "covers": [
+    "make:coverage",
+    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
+   ],
+   "show": [
+    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
+    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
+   ]
+  },
+  {
+   "id": "outils-3",
+   "cat": "outils",
+   "level": 2,
+   "type": "qcm",
+   "q": "Que vérifie ~ruff check~ avec le pyproject.toml du projet ?",
+   "options": [
+    "Docstrings, style, imports et pièges courants du code",
+    "Seulement que le code s'exécute sans erreur de syntaxe dans les tests",
+    "La vitesse du code et sa consommation de mémoire à l'exécution",
+    "La couverture des tests, ligne par ligne, dans tout le projet"
+   ],
+   "why": "Pas le droit de retirer des règles, seulement d'en ajouter. Le but : « ruff check » n'a plus rien à redire.",
+   "src": "Makefile:16",
+   "show": [
+    "Makefile:15-16",
+    "pyproject.toml:1-10"
    ],
    "covers": [
-    "triangulator/infrastructure/client/point_set_manager_client.py::PointSetManagerClient"
+    "make:lint"
+   ]
+  },
+  {
+   "id": "outils-4",
+   "cat": "outils",
+   "level": 2,
+   "type": "qcm",
+   "q": "Pourquoi un environnement virtuel ~.venv~ sur les PC de l'école ?",
+   "options": [
+    "pip est bloqué dans le Python du système, le venv en donne un propre",
+    "Python 3.10 n'est pas installé : le venv le télécharge pour le projet",
+    "Flask refuse de démarrer tant qu'un environnement virtuel n'est pas actif sur la machine",
+    "Le venv accélère les tests en gardant les modules chargés en mémoire"
    ],
-   "id": "archi-18"
+   "why": "L'erreur affichée était « externally-managed-environment ». Il faut activer le venv à chaque nouveau terminal.",
+   "covers": [
+    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
+   ],
+   "src": "RETEX.md:14",
+   "show": [
+    "RETEX.md:12-22"
+   ]
+  },
+  {
+   "id": "outils-6",
+   "cat": "outils",
+   "level": 2,
+   "type": "qcm",
+   "q": "Que produit ~make doc~ ?",
+   "options": [
+    "La documentation HTML dans docs/, générée par pdoc",
+    "Un fichier PDF du rapport, généré par coverage dans htmlcov/",
+    "Un fichier README mis à jour avec la liste des fonctions",
+    "Un site web complet que Flask sert sur le port 8000"
+   ],
+   "why": "D'où l'intérêt des docstrings partout : sans elles, la documentation serait vide.",
+   "src": "Makefile:18",
+   "covers": [
+    "make:doc"
+   ],
+   "show": [
+    "Makefile:16-19"
+   ]
   },
   {
    "cat": "outils",
    "level": 1,
-   "type": "qcm",
-   "q": "Que lance la commande ~make lint~ ?",
-   "why": "~ruff check~ vérifie la qualité du code avec les règles du pyproject.toml (docstrings, style, imports…). C'est l'une des 6 cibles demandées par l'énoncé.",
-   "src": "Makefile:16",
-   "show": [
-    "Makefile:15-16"
-   ],
-   "options": [
-    "ruff check",
-    "pdoc --html",
-    "coverage report",
-    "python -m pytest"
-   ],
-   "covers": [
-    "make:lint"
-   ],
-   "id": "outils-19"
-  },
-  {
-   "cat": "codec",
-   "level": 2,
-   "type": "qcm",
-   "q": "Que contient le résultat de ~encode_triangles(points, triangles)~ ?",
-   "why": "~encode_triangles~ réutilise ~encode_point_set~ pour la première partie, puis ajoute le compteur de triangles et ~struct.pack(\"<III\", a, b, c)~ pour chacun.",
-   "src": "triangulator/domain/binary_codec.py:60",
-   "show": [
-    "triangulator/domain/binary_codec.py:60-65",
-    "triangulator/application/service/triangulation_service.py:29-29"
-   ],
-   "options": [
-    "Les octets du PointSet, puis le nombre de triangles, puis 3 indices par triangle",
-    "Les triangles d'abord, puis les points dans l'ordre inverse",
-    "Seulement le nombre de triangles puis les indices",
-    "Le JSON des points suivi des indices des triangles"
-   ],
-   "covers": [
-    "triangulator/domain/binary_codec.py::encode_triangles"
-   ],
-   "id": "codec-15"
-  },
-  {
-   "cat": "api",
-   "level": 2,
    "type": "trou",
-   "q": "Complète le petit helper qui construit toutes les réponses d'erreur du controller.",
-   "why": "Le même helper sert aux quatre erreurs : il fabrique un JSON {code, message}, et le deuxième élément du tuple est le code HTTP.",
-   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
+   "q": "Complète la fin de main.py : quand le serveur se lance-t-il, et sur quel port ?",
+   "why": "Ce bloc ne s'exécute que si on lance le fichier directement (~python -m triangulator.main~), pas quand un test l'importe. Le PointSetManager, lui, est attendu sur le port 5000.",
+   "src": "triangulator/main.py:20",
    "show": [
-    "triangulator/infrastructure/controller/triangulation_controller.py:14-16"
+    "triangulator/main.py:20-21"
    ],
-   "code": "def erreur(status, code, message):\n    \"\"\"Construit la reponse JSON {code, message} d'une erreur.\"\"\"\n    return jsonify(code=code, message=message), ___1___",
+   "code": "if __name__ == \"___1___\":\n    app.run(port=___2___)",
    "blanks": [
     {
      "options": [
-      "status",
-      "code",
-      "message",
-      "200"
+      "__main__",
+      "main",
+      "__init__",
+      "__app__"
+     ]
+    },
+    {
+     "options": [
+      "8000",
+      "5000",
+      "80",
+      "8080"
      ]
     }
    ],
+   "id": "outils-14"
+  },
+  {
+   "id": "oral-1",
+   "cat": "oral",
+   "level": 1,
+   "type": "qcm",
+   "q": "Pourquoi « moins de 3 points » donne-t-il une liste vide plutôt qu'une erreur ?",
+   "options": [
+    "Un PointSet de 0 à 2 points est valide : il n'a juste aucun triangle",
+    "Le yml de l'API impose de renvoyer une liste vide dans ce cas",
+    "Flask transforme toute erreur du service en liste vide",
+    "Une liste vide est plus rapide à renvoyer qu'une erreur HTTP complète"
+   ],
+   "why": "Ton plan laissait la question ouverte (« erreur ? résultat vide ? »). On a tranché, et trois asserts du test le vérifient.",
+   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
+   "covers": [
+    "triangulator/domain/triangle.py",
+    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
+   ],
+   "show": [
+    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
+    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
+   ]
+  },
+  {
+   "id": "oral-2",
+   "cat": "oral",
+   "level": 2,
+   "type": "qcm",
+   "q": "Quelle correction a été faite par rapport au plan sur les codes HTTP ?",
+   "options": [
+    "Le plan disait 404 si le PointSetManager est injoignable, le yml dit 503",
+    "Le plan disait 503 pour un id inconnu, le yml dit 404 pour tout",
+    "Le plan disait 400 si le PointSetManager répond mal, mais le yml dit 500 dans ce cas",
+    "Le plan ne parlait d'aucun code, alors que le yml les impose tous"
+   ],
+   "why": "Cette correction est dans le RETEX, dans « Écarts par rapport au plan ».",
+   "src": "RETEX.md:33",
+   "show": [
+    "RETEX.md:31-37"
+   ]
+  },
+  {
+   "id": "oral-4",
+   "cat": "oral",
+   "level": 2,
+   "type": "qcm",
+   "q": "Quel élément n'était pas prévu dans le plan et a dû être ajouté ?",
+   "options": [
+    "Le client HTTP du PointSetManager",
+    "Le dossier tests/perf pour les tests de performance",
+    "Le Makefile et ses six cibles",
+    "La classe Point avec ses deux champs x et y"
+   ],
+   "why": "Il fallait bien un endroit pour l'appel HTTP. Le séparer du service permet de tester le service sans réseau.",
+   "src": "triangulator/domain/point.py:10",
+   "covers": [
+    "triangulator/domain/point.py::Point"
+   ],
+   "show": [
+    "triangulator/domain/point.py:10-14",
+    "triangulator/domain/binary_codec.py:1-3"
+   ]
+  },
+  {
+   "id": "oral-6",
+   "cat": "oral",
+   "level": 3,
+   "type": "qcm",
+   "q": "Parmi ces points, lequel est une vraie limite connue du projet ?",
+   "options": [
+    "Le format little-endian est supposé, jamais testé avec un vrai PointSetManager",
+    "L'algorithme se trompe dès qu'un PointSet contient un seul point en double ou aligné",
+    "Le codec refuse un PointSet vide, qui est pourtant valide",
+    "Aucun cas d'erreur n'est testé, seulement les cas qui marchent"
+   ],
+   "why": "Autres limites : la triangulation n'est pas de Delaunay, et les limites de temps des tests de perf dépendent de la machine.",
+   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
    "covers": [
     "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
    ],
-   "id": "api-20"
+   "show": [
+    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
+    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
+   ]
   },
   {
-   "cat": "codec",
-   "level": 1,
-   "type": "trou",
-   "q": "Complète la dernière ligne d'encode_point_set : comment assemble-t-on tous les morceaux d'octets ?",
-   "why": "~b\"\".join(morceaux)~ colle tous les morceaux en une seule fois. Coller avec + à chaque tour recopierait tout à chaque fois : très lent sur 100 000 points.",
-   "src": "triangulator/domain/binary_codec.py:41",
-   "show": [
-    "triangulator/domain/binary_codec.py:35-41"
+   "id": "oral-7",
+   "cat": "oral",
+   "level": 3,
+   "type": "qcm",
+   "q": "Que se passe-t-il si un bug imprévu survient dans le service ?",
+   "options": [
+    "Flask renvoie sa page d'erreur 500 en HTML, pas le JSON {code, message}",
+    "Le Triangulator renvoie un JSON TRIANGULATION_FAILED, comme le prévoit le yml",
+    "Le serveur redémarre automatiquement puis rejoue la requête",
+    "Le client reçoit un 200 avec un binaire de triangles vide"
    ],
-   "code": "return b\"\".___1___(morceaux)",
-   "blanks": [
-    {
-     "options": [
-      "join",
-      "append",
-      "extend",
-      "concat"
-     ]
-    }
-   ],
-   "id": "codec-16"
-  },
-  {
-   "cat": "codec",
-   "level": 2,
-   "type": "ordre",
-   "q": "Remets dans l'ordre ce que fait ~lire_points~ pour décoder un PointSet.",
-   "why": "Chaque vérification de taille arrive juste avant la lecture qu'elle protège : c'est ce qui donne des erreurs claires au lieu d'un plantage au hasard.",
-   "src": "triangulator/domain/binary_codec.py:10",
-   "show": [
-    "triangulator/domain/binary_codec.py:10-24"
-   ],
-   "items": [
-    "Vérifier qu'il y a au moins 4 octets",
-    "Lire le nombre de points",
-    "Vérifier qu'il y a assez d'octets pour tous les points",
-    "Lire x et y de chaque point",
-    "Renvoyer les points et la position de fin"
-   ],
+   "why": "Seules les trois erreurs prévues sont attrapées dans le controller. Un handler général serait une amélioration.",
+   "src": "triangulator/infrastructure/controller/triangulation_controller.py:14",
    "covers": [
-    "triangulator/domain/binary_codec.py::lire_points"
+    "triangulator/infrastructure/controller/triangulation_controller.py::erreur"
    ],
-   "id": "codec-17"
+   "show": [
+    "triangulator/infrastructure/controller/triangulation_controller.py:14-16",
+    "triangulator/infrastructure/controller/triangulation_controller.py:28-31"
+   ]
   },
   {
-   "cat": "algo",
-   "level": 2,
-   "type": "saisie",
-   "q": "Combien de triangles pour un losange de 4 sommets avec un point (1, 0) au centre ? (points : (0,0), (1,-1), (2,0), (1,1) et (1,0))",
-   "why": "2n − 2 − b = 10 − 2 − 4 = 4 : le point central est à l'intérieur, les 4 autres sont sur le bord. Les 4 triangles se rejoignent au centre.",
-   "src": "triangulator/domain/triangulation_algorithm.py:15",
+   "id": "oral-10",
+   "cat": "oral",
+   "level": 3,
+   "type": "qcm",
+   "q": "Qu'est-ce qui rend un test « pertinent » selon la démarche suivie ?",
+   "options": [
+    "Il échoue quand on casse le code : on l'a vérifié en cassant le code 13 fois",
+    "Il a un nom long et précis qui décrit exactement le cas testé",
+    "Il s'exécute en moins d'une milliseconde grâce aux faux objets",
+    "Il fait augmenter la couverture de code d'au moins un point"
+   ],
+   "why": "Résultat : toutes les cassures sont détectées. Cela a aussi permis de repérer des tests trop faibles et de les corriger.",
+   "src": "README.md:15",
    "show": [
-    "triangulator/domain/triangulation_algorithm.py:15-26"
-   ],
-   "tag": "enigme",
-   "answers": [
-    "4"
-   ],
-   "verify": {
-    "cmd": "python -c \"from triangulator.domain.triangulation_algorithm import triangulate as t; from triangulator.domain.point import Point as P; print(len(t([P(0.0,0.0),P(1.0,-1.0),P(2.0,0.0),P(1.0,1.0),P(1.0,0.0)])))\"",
-    "expect": "4"
-   },
-   "id": "algo-25"
+    "README.md:13-23"
+   ]
   }
  ]
 }

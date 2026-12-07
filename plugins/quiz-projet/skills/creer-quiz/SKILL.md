@@ -133,6 +133,13 @@ Format complet : `references/format-quiz.md`. Règles de contenu : `references/q
 - **Au moins une question par erreur/exception** : où elle est levée, où elle est attrapée, ce que
   l'utilisateur final voit (code HTTP, message).
 
+**Taille : l'essentiel d'abord.** Vise **1 à 2 questions par élément à couvrir** (environ 60 à 70 pour un petit
+projet, 40 éléments), jamais plus de 80 sans accord explicite. Un quiz qu'on ne finit pas n'apprend rien : un
+premier essai à 197 questions a dû être ramené à 68. Garde, par ordre de valeur : les exercices (trou, énigme,
+chasse au bug, ordre), les « pourquoi » et les décisions, le chemin d'un traitement, les cas d'erreur, une question
+par fichier de test. Retire : le vocabulaire pur, les doublons, les micro-questions sur une ligne déjà vue dans un
+code à trous. Propose d'ajouter des questions seulement si l'utilisateur en veut plus.
+
 Fais-le par blocs (une catégorie à la fois), en lançant le contrôle entre les blocs.
 
 ## Étape 4 : contrôler jusqu'à zéro erreur, zéro avertissement

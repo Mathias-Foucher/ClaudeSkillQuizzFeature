@@ -427,6 +427,11 @@ def main():
         rows.append((label, len(covered), len(its), ratio, minimum))
         if ratio + 1e-9 < minimum:
             failed.append(label)
+    n_q = len(quiz.get("questions", []))
+    if len(required) >= 8 and n_q > 30 and n_q > 2.2 * len(required):
+        warnings.append(f"{n_q} questions pour {len(required)} elements a couvrir ({round(n_q / len(required), 1)} par element) : c'est trop. "
+                        "On n'apprend pas 200 questions. Garde l'essentiel (vise 1 a 2 par element), les exercices et les questions de 'pourquoi', "
+                        "et retire le vocabulaire, les doublons et les micro-questions sur une ligne deja vue dans un code a trous.")
     missing = [i for i in required if counts[i["id"]]["explicit"] + counts[i["id"]]["auto"] == 0]
     thin = [i for i in required if i["weight"] >= 15 and i["kind"] in ("file", "function", "method", "class")
             and counts[i["id"]]["explicit"] + counts[i["id"]]["auto"] == 1]

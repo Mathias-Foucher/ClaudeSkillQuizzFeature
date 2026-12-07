@@ -36,6 +36,7 @@ Le plugin ne se contente pas de « générer des questions ». Il contrôle son 
 | `verify` (`--run-verify`) | Les réponses des énigmes sont obtenues en lançant le vrai code |
 | `mutate.py` | Les chasses au bug sont mesurées sur une copie du projet, jamais devinées |
 | Rang de longueur des bonnes réponses | On ne peut pas réussir en choisissant « la plus longue » |
+| Nombre de questions | Un avertissement si le quiz est trop long : on garde l'essentiel |
 | `smoke_test.js` | Toutes les questions de tous les types marchent dans un vrai navigateur |
 | Agent `auditeur-de-quiz` | Une relecture indépendante, qui cherche les réponses fausses ou ambiguës |
 
@@ -92,7 +93,7 @@ plugins/quiz-projet/
       changes.py                       ce qu'une branche a changé, et où c'est utilisé
       mutate.py                        casse une copie du projet et dit quels tests réagissent
       smoke_test.js                    teste la page dans un navigateur
-exemples/triangulator/                 un quiz complet (197 questions) : quiz.json, fiche, labo
+exemples/triangulator/                 un quiz complet (68 questions essentielles) : quiz.json, fiche, labo
 exemples/portee-algorithme/            un quiz ciblé sur un changement (11 questions, avant/après)
 ```
 
