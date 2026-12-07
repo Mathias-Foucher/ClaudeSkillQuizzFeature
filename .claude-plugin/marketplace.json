@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "quiz-plugin",
+  "owner": {
+    "name": "Mathias Foucher"
+  },
+  "plugins": [
+    {
+      "name": "quiz-projet",
+      "source": "./plugins/quiz-projet",
+      "description": "Crée un quiz interactif pour apprendre et présenter n'importe quel projet de code, avec contrôle de couverture.",
+      "category": "learning"
+    }
+  ],
+  "description": "Outils pour apprendre et présenter un projet de code."
+}

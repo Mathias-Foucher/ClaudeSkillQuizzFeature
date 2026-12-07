@@ -1,0 +1,293 @@
+{
+ "project": {
+  "name": "Triangulation, algorithme simplifié",
+  "slug": "triangulator-algo",
+  "tagline": "Ce qui a changé dans l'algorithme de triangulation, et pourquoi.",
+  "scope_label": "Périmètre : triangulation_algorithm.py et ses tests, modifiés depuis le commit 66a6405"
+ },
+ "scope": {
+  "changed_since": "66a6405",
+  "paths": [
+   "triangulator/domain/triangulation_algorithm.py",
+   "tests/domain/test_triangulation_algorithm.py"
+  ]
+ },
+ "categories": [
+  {
+   "id": "avant",
+   "name": "Avant et après"
+  },
+  {
+   "id": "algo",
+   "name": "Le nouvel algorithme"
+  },
+  {
+   "id": "tests",
+   "name": "Les tests du changement"
+  }
+ ],
+ "questions": [
+  {
+   "id": "avant-1",
+   "cat": "avant",
+   "level": 1,
+   "type": "qcm",
+   "q": "Qu'est-ce qui a changé dans triangulation_algorithm.py ?",
+   "options": [
+    "La fonction ajouter_point a disparu : deux piles remplacent le contour",
+    "Le tri des points a disparu : l'ordre reçu est conservé",
+    "Les doublons sont maintenant triangulés comme les autres points",
+    "Le produit vectoriel est remplacé par un calcul de distance"
+   ],
+   "why": "L'ancienne version gardait un contour circulaire et une fonction ajouter_point (indices en modulo, recherche de la première arête visible). La nouvelle garde deux piles, bas et haut, et tient dans triangulate.",
+   "src": "triangulator/domain/triangulation_algorithm.py:15",
+   "show": [
+    "triangulator/domain/triangulation_algorithm.py:15-42",
+    "triangulator/domain/triangulation_algorithm.py:56-72@66a6405"
+   ],
+   "covers": [
+    "triangulator/domain/triangulation_algorithm.py::triangulate"
+   ]
+  },
+  {
+   "id": "avant-2",
+   "cat": "avant",
+   "level": 2,
+   "type": "saisie",
+   "tag": "enigme",
+   "q": "Combien de fonctions définit triangulation_algorithm.py après le changement ?",
+   "answers": [
+    "2"
+   ],
+   "verify": {
+    "cmd": "python -c \"import ast; t = ast.parse(open('triangulator/domain/triangulation_algorithm.py').read()); print(sum(isinstance(n, ast.FunctionDef) for n in ast.walk(t)))\"",
+    "expect": "2"
+   },
+   "why": "Avant : produit_vectoriel, triangulate et ajouter_point. Après : produit_vectoriel et triangulate seulement.",
+   "src": "triangulator/domain/triangulation_algorithm.py:15",
+   "show": [
+    "triangulator/domain/triangulation_algorithm.py:6-12",
+    "triangulator/domain/triangulation_algorithm.py:56-58@66a6405"
+   ],
+   "covers": [
+    "triangulator/domain/triangulation_algorithm.py"
+   ]
+  },
+  {
+   "id": "avant-3",
+   "cat": "avant",
+   "level": 2,
+   "type": "qcm",
+   "q": "Pourquoi ~produit_vectoriel~ prend-il maintenant ~(points, a, b, c)~ au lieu de ~(a, b, c)~ ?",
+   "code": "pa = points[a]\npb = points[b]\npc = points[c]",
+   "options": [
+    "Les piles contiennent des indices : la fonction lit elle-même les points",
+    "Les points sont devenus des tuples qu'il faut décoder dans la fonction",
+    "La fonction compare maintenant trois listes de points entre elles",
+    "Python impose de passer la liste complète pour ce calcul de produit"
+   ],
+   "why": "Les piles bas et haut stockent des indices (comme les Triangle). Passer la liste de points permet d'écrire ~produit_vectoriel(points, bas[-2], bas[-1], p)~ sans reconstruire chaque Point à la main.",
+   "src": "triangulator/domain/triangulation_algorithm.py:6",
+   "show": [
+    "triangulator/domain/triangulation_algorithm.py:6-12",
+    "triangulator/domain/triangulation_algorithm.py:6-8@66a6405"
+   ],
+   "covers": [
+    "triangulator/domain/triangulation_algorithm.py::produit_vectoriel"
+   ]
+  },
+  {
+   "id": "avant-4",
+   "cat": "avant",
+   "level": 3,
+   "type": "vf",
+   "q": "Pour les mêmes points, l'ancienne et la nouvelle version renvoient les mêmes triangles (à l'ordre des sommets près).",
+   "truth": true,
+   "verify": {
+    "cmd": "python - <<'EOF'\nimport subprocess, random, types\nfrom triangulator.domain.point import Point\nfrom triangulator.domain.triangulation_algorithm import triangulate as nouveau\nsrc = subprocess.run([\"git\", \"show\", \"66a6405:./triangulator/domain/triangulation_algorithm.py\"], capture_output=True, text=True, check=True).stdout\nold = types.ModuleType(\"old\"); exec(src, old.__dict__)\nrandom.seed(3)\nok = True\nfor _ in range(400):\n    pts = [Point(float(random.randint(0, 4)), float(random.randint(0, 4))) for _ in range(random.randint(0, 14))]\n    a = {frozenset((t.a, t.b, t.c)) for t in old.triangulate(pts)}\n    b = {frozenset((t.a, t.b, t.c)) for t in nouveau(pts)}\n    ok = ok and a == b\nprint(ok)\nEOF",
+    "expect": "True"
+   },
+   "why": "Vérifié sur 400 jeux de points au hasard, avec beaucoup de doublons et d'alignements : mêmes triangles. Seul l'ordre des sommets dans un triangle change, par exemple (1, 2, 3) devient (3, 1, 2).",
+   "src": "triangulator/domain/triangulation_algorithm.py:15",
+   "show": [
+    "triangulator/domain/triangulation_algorithm.py:26-26",
+    "triangulator/domain/triangulation_algorithm.py:21-22@66a6405"
+   ],
+   "covers": [
+    "triangulator/domain/triangulation_algorithm.py"
+   ]
+  },
+  {
+   "id": "avant-5",
+   "cat": "avant",
+   "level": 3,
+   "type": "qcm",
+   "q": "Pourquoi les deux versions donnent-elles le même nombre de triangles ?",
+   "options": [
+    "Il ne dépend que de n et de b : 2n − 2 − b",
+    "Les deux versions utilisent la même fonction ajouter_point",
+    "Le tri impose un seul découpage possible pour tout jeu de points",
+    "Le nombre est lu dans le binaire, il n'est pas calculé"
+   ],
+   "why": "Toute triangulation de n points dont b sont sur le bord a 2n − 2 − b triangles. Le choix des diagonales peut varier, mais pas leur nombre. C'est pour cela que les tests vérifient le nombre et l'aire, pas les triangles exacts.",
+   "src": "tests/domain/test_triangulation_algorithm.py:99",
+   "show": [
+    "tests/domain/test_triangulation_algorithm.py:90-101"
+   ],
+   "covers": [
+    "tests/domain/test_triangulation_algorithm.py"
+   ]
+  },
+  {
+   "id": "algo-1",
+   "cat": "algo",
+   "level": 1,
+   "type": "ordre",
+   "q": "Remets dans l'ordre les étapes de la nouvelle ~triangulate~.",
+   "items": [
+    "Retirer les doublons",
+    "Trier les points de gauche à droite",
+    "Prendre le point suivant",
+    "Créer un triangle pour chaque arête vue et la retirer de la pile",
+    "Ajouter le point aux deux piles"
+   ],
+   "why": "Retirer les doublons et trier se font une seule fois. Les trois dernières étapes se répètent pour chaque point.",
+   "src": "triangulator/domain/triangulation_algorithm.py:15",
+   "show": [
+    "triangulator/domain/triangulation_algorithm.py:15-42"
+   ],
+   "covers": [
+    "triangulator/domain/triangulation_algorithm.py::triangulate"
+   ]
+  },
+  {
+   "id": "algo-2",
+   "cat": "algo",
+   "level": 2,
+   "type": "trou",
+   "q": "Complète la boucle de la pile du haut.",
+   "code": "while len(haut) >= 2 and produit_vectoriel(points, haut[-2], haut[-1], p) ___1___ 0:\n    triangles.append(Triangle(haut[-2], haut[-1], p))\n    haut.pop()\nhaut.___2___(p)",
+   "blanks": [
+    {
+     "options": [
+      ">",
+      "<",
+      ">=",
+      "!="
+     ]
+    },
+    {
+     "options": [
+      "append",
+      "pop",
+      "insert",
+      "extend"
+     ]
+    }
+   ],
+   "why": "En haut, p voit l'arête quand il est au-dessus : produit positif. Après la boucle, ~append(p)~ ajoute le nouveau point à la pile.",
+   "src": "triangulator/domain/triangulation_algorithm.py:38",
+   "show": [
+    "triangulator/domain/triangulation_algorithm.py:38-42"
+   ],
+   "covers": [
+    "triangulator/domain/triangulation_algorithm.py::produit_vectoriel"
+   ]
+  },
+  {
+   "id": "algo-3",
+   "cat": "algo",
+   "level": 3,
+   "type": "qcm",
+   "q": "Quel fichier appelle ~triangulate~ et doit rester compatible quand on change l'algorithme ?",
+   "options": [
+    "triangulation_service.py : l'appel est inchangé, la signature aussi",
+    "triangulation_controller.py : il appelle triangulate avec l'id reçu",
+    "point_set_manager_client.py : il renvoie les triangles au service",
+    "main.py : il construit les triangles avant de lancer le serveur"
+   ],
+   "why": "Le service appelle ~triangulation_algorithm.triangulate(points)~ avec une liste de Point et récupère une liste de Triangle. Tant que la signature et le résultat sont les mêmes, rien d'autre ne change : c'est ce que vérifie le test bout en bout.",
+   "src": "triangulator/application/service/triangulation_service.py:28",
+   "show": [
+    "triangulator/application/service/triangulation_service.py:28-29",
+    "triangulator/domain/triangulation_algorithm.py:15-16"
+   ]
+  },
+  {
+   "id": "tests-1",
+   "cat": "tests",
+   "level": 2,
+   "type": "qcm",
+   "q": "Quels tests ont été ajoutés à test_triangulation_algorithm.py dans ce changement ?",
+   "options": [
+    "test_moins_de_3_points, test_points_alignes_et_un_point_a_cote, test_points_dans_le_desordre",
+    "test_grille_3x3, test_point_en_double, test_carre_donne_deux_triangles",
+    "test_trois_points_donnent_un_triangle, test_aucun_point, test_un_seul_point",
+    "test_points_alignes, test_deux_points, test_carre_avec_un_point_au_milieu"
+   ],
+   "verify": {
+    "cmd": "python {{SCRIPTS}}/changes.py --root {{ROOT}} --base 66a6405 --paths tests/domain/test_triangulation_algorithm.py | grep '^  ajoute' | awk '{print $2}' | tr '\\n' ',' | sed 's/,$//'",
+    "expect": "test_moins_de_3_points,test_points_alignes_et_un_point_a_cote,test_points_dans_le_desordre"
+   },
+   "why": "Les trois tests regroupent ou complètent d'anciens cas : moins de 3 points en un seul test, un cas « presque alignés » et un cas dans le désordre. Les autres existaient déjà.",
+   "src": "tests/domain/test_triangulation_algorithm.py:54",
+   "show": [
+    "tests/domain/test_triangulation_algorithm.py:54-59",
+    "tests/domain/test_triangulation_algorithm.py:104-116"
+   ],
+   "covers": [
+    "tests/domain/test_triangulation_algorithm.py"
+   ]
+  },
+  {
+   "id": "tests-2",
+   "cat": "tests",
+   "level": 3,
+   "type": "saisie",
+   "tag": "bug",
+   "q": "Dans la pile du bas, je remplace ~< 0~ par ~<= 0~. Combien de tests de test_triangulation_algorithm.py échouent ?",
+   "code": "while len(bas) >= 2 and produit_vectoriel(points, bas[-2], bas[-1], p) < 0:",
+   "answers": [
+    "4"
+   ],
+   "verify": {
+    "cmd": "python {{SCRIPTS}}/mutate.py --root {{ROOT}} --file triangulator/domain/triangulation_algorithm.py --old 'bas[-1], p) < 0:' --new 'bas[-1], p) <= 0:' --cmd 'python -m pytest -m \"not perf\" -q -p no:cacheprovider' --report count",
+    "expect": "4"
+   },
+   "why": "Avec ~<= 0~, trois points alignés donneraient des triangles plats. Les tests qui détectent cela : la grille, les points alignés, « alignés et un point à côté » et « dans le désordre ». Le test des alignés existait avant, les autres protègent le nouvel algorithme.",
+   "src": "triangulator/domain/triangulation_algorithm.py:33",
+   "show": [
+    "triangulator/domain/triangulation_algorithm.py:33-35"
+   ],
+   "covers": [
+    "tests/domain/test_triangulation_algorithm.py"
+   ]
+  },
+  {
+   "id": "tests-3",
+   "cat": "tests",
+   "level": 3,
+   "type": "qcm",
+   "tag": "bug",
+   "q": "Avec ce même remplacement (~<= 0~ dans la pile du bas), lequel de ces tests échoue aussi ?",
+   "options": [
+    "test_points_alignes_et_un_point_a_cote",
+    "test_carre_donne_deux_triangles",
+    "test_trois_points_donnent_un_triangle",
+    "test_moins_de_3_points"
+   ],
+   "verify": {
+    "cmd": "python {{SCRIPTS}}/mutate.py --root {{ROOT}} --file triangulator/domain/triangulation_algorithm.py --old 'bas[-1], p) < 0:' --new 'bas[-1], p) <= 0:' --cmd 'python -m pytest -m \"not perf\" -q -p no:cacheprovider' --report names | sed 's/.*:://' | grep -x 'test_points_alignes_et_un_point_a_cote'",
+    "expect": "test_points_alignes_et_un_point_a_cote"
+   },
+   "why": "Ce test a été ajouté pour le cas où des points alignés précèdent un point hors de la ligne : c'est le cas où un triangle plat se glisserait si la condition acceptait un produit nul.",
+   "src": "tests/domain/test_triangulation_algorithm.py:68",
+   "show": [
+    "tests/domain/test_triangulation_algorithm.py:68-75"
+   ],
+   "covers": [
+    "tests/domain/test_triangulation_algorithm.py"
+   ]
+  }
+ ]
+}

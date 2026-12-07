@@ -1,0 +1,68 @@
+/* styles propres a la fiche et au labo de cet exemple */
+
+.flow { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.flow li { display: grid; grid-template-columns: 2rem 1fr; gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.flow .n { font-family: var(--font-mono); color: var(--accent); font-weight: 500; }
+.flow b { font-weight: 600; }
+.layer { display: inline-block; font-family: var(--font-mono); font-size: 0.78rem; border-radius: 4px; padding: 0 6px; border: 1px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.scroll { overflow-x: auto; }
+td.mono { background: none; border-radius: 0; padding: 7px 9px; }
+.legend { display: flex; gap: 8px 14px; flex-wrap: wrap; font-size: 0.88rem; margin: 6px 0 12px; }
+
+
+.bytes { display: flex; flex-wrap: wrap; gap: 3px; margin: 4px 0 2px; }
+.byte { font-family: var(--font-mono); font-size: 0.86rem; padding: 2px 5px; border-radius: 4px; border: 1px solid transparent; }
+.f-count { background: var(--f-count-soft); color: var(--f-count); border-color: var(--f-count); }
+.f-x { background: var(--f-x-soft); color: var(--f-x); border-color: var(--f-x); }
+.f-y { background: var(--f-y-soft); color: var(--f-y); border-color: var(--f-y); }
+.f-idx { background: var(--f-idx-soft); color: var(--f-idx); border-color: var(--f-idx); }
+.line { display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: 6px 14px; align-items: center; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.line > * { min-width: 0; }
+.line .what { font-size: 0.88rem; }
+@media (max-width: 560px) { .line { grid-template-columns: 1fr; } }
+
+/* labo */
+textarea { width: 100%; font-family: var(--font-mono); font-size: 0.9rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 10px; resize: vertical; min-height: 120px; }
+select { font: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+svg.lab { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: crosshair; touch-action: manipulation; }
+.lab .gridline { stroke: var(--line); stroke-width: 1; }
+.lab .axis { stroke: var(--muted); stroke-width: 1; }
+.lab .tri { stroke: var(--muted); stroke-width: 1.4; }
+.lab .tri.bas { fill: var(--accent); fill-opacity: 0.16; }
+.lab .tri.haut { fill: var(--f-y); fill-opacity: 0.2; }
+.lab .chain-bas { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.lab .chain-haut { fill: none; stroke: var(--f-y); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 7; }
+.lab .pt { fill: var(--ink); }
+.lab .pt.todo { fill: var(--muted); opacity: 0.5; }
+.lab .pt.dup { fill: none; stroke: var(--bad); stroke-width: 2; }
+.lab .ring { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.lab text { font-family: var(--font-mono); font-size: 12px; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.explain { min-height: 4.2em; }
+.key { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin-right: 6px; }
+.key.bas { border-top: 4px solid var(--accent); }
+.key.haut { border-top: 4px dotted var(--f-y); }
+
+
+textarea { width: 100%; font-family: var(--font-mono); font-size: 0.9rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 10px; resize: vertical; min-height: 120px; }
+select { font: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+svg.lab { width: 100%; height: auto; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: crosshair; touch-action: manipulation; }
+.lab .gridline { stroke: var(--line); stroke-width: 1; }
+.lab .axis { stroke: var(--muted); stroke-width: 1; }
+.lab .tri { stroke: var(--muted); stroke-width: 1.4; }
+.lab .tri.bas { fill: var(--accent); fill-opacity: 0.16; }
+.lab .tri.haut { fill: var(--f-y); fill-opacity: 0.2; }
+.lab .chain-bas { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.lab .chain-haut { fill: none; stroke: var(--f-y); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 7; }
+.lab .pt { fill: var(--ink); }
+.lab .pt.todo { fill: var(--muted); opacity: 0.5; }
+.lab .pt.dup { fill: none; stroke: var(--bad); stroke-width: 2; }
+.lab .ring { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.lab text { font-family: var(--font-mono); font-size: 12px; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
+.explain { min-height: 4.2em; }
+.key { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin-right: 6px; }
+.key.bas { border-top: 4px solid var(--accent); }
+.key.haut { border-top: 4px dotted var(--f-y); }
+

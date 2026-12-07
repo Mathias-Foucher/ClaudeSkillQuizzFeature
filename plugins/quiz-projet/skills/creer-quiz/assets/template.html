@@ -1,0 +1,504 @@
+<title>Quiz __NAME__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Modele de page de quiz : une colonne de lecture, des onglets, le code en police mono.
+   Les jetons de couleur sont tous definis sur :root, avec leur version sombre. */
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --ink: #131c2b;
+  --muted: #56637b;
+  --line: #d9dfeb;
+  --accent: #2a4fd6;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6ebff;
+  --good: #17784a;
+  --good-soft: #def3e7;
+  --bad: #b83227;
+  --bad-soft: #fbe5e2;
+  --warn: #8a5a00;
+  --warn-soft: #fdf0d3;
+  --code-bg: #eaeef6;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1522; --surface: #151f31; --ink: #e7ecf6; --muted: #9aa8c1; --line: #26344d;
+    --accent: #7fa3ff; --accent-ink: #0b1220; --accent-soft: #1c2b52;
+    --good: #52c48c; --good-soft: #12321f; --bad: #ff8478; --bad-soft: #3b1b18;
+    --warn: #ffc15c; --warn-soft: #3a2a0c; --code-bg: #0b1220;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1522; --surface: #151f31; --ink: #e7ecf6; --muted: #9aa8c1; --line: #26344d;
+  --accent: #7fa3ff; --accent-ink: #0b1220; --accent-soft: #1c2b52;
+  --good: #52c48c; --good-soft: #12321f; --bad: #ff8478; --bad-soft: #3b1b18;
+  --warn: #ffc15c; --warn-soft: #3a2a0c; --code-bg: #0b1220;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  font-size: 16px; line-height: 1.55;
+  padding-block: 20px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.4rem; margin-bottom: 12px; }
+h3 { font-size: 1.05rem; margin-bottom: 6px; }
+p { margin: 0 0 12px; max-width: 68ch; }
+/* pas de ligatures : on doit voir >= et == exactement comme dans le fichier */
+code, .mono, pre.code, .gap, textarea, input[type="text"] { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+code, .mono { font-family: var(--font-mono); font-size: 0.88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre.code {
+  font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.5;
+  background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px;
+  padding: 12px 14px; margin: 0 0 14px; overflow-x: auto; white-space: pre;
+}
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+button:focus-visible, textarea:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.top { margin-bottom: 18px; }
+.top p { color: var(--muted); margin: 6px 0 0; }
+.top p.scope-label { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+.tab { background: none; border: none; border-bottom: 3px solid transparent; padding: 10px 14px; margin-bottom: -1px; cursor: pointer; font-weight: 600; color: var(--muted); }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tab:hover { color: var(--ink); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin-bottom: 16px; }
+.card > :last-child { margin-bottom: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.grid2 > * { min-width: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 0.88rem; }
+.btn { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); border-radius: 6px; padding: 9px 16px; font-weight: 600; cursor: pointer; }
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--accent); filter: none; }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.flow { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.flow li { display: grid; grid-template-columns: 2rem 1fr; gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.flow .n { font-family: var(--font-mono); color: var(--accent); font-weight: 500; }
+.layer { display: inline-block; font-family: var(--font-mono); font-size: 0.78rem; border-radius: 4px; padding: 0 6px; border: 1px solid var(--line); color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+td.mono { background: none; border-radius: 0; padding: 7px 9px; }
+.scroll { overflow-x: auto; }
+textarea, input[type="text"] { width: 100%; font-family: var(--font-mono); font-size: 0.9rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 10px; }
+select { font: inherit; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+
+/* quiz */
+.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 8px 0 16px; }
+.progress > div { height: 100%; background: var(--accent); width: 0; transition: width 0.25s; }
+.qhead { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.88rem; color: var(--muted); }
+.tag { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 1px 7px; margin-right: 6px; }
+.tag.practice { color: var(--warn); background: var(--warn-soft); }
+.qtext { font-family: var(--font-head); font-size: 1.2rem; font-weight: 500; line-height: 1.35; margin: 12px 0 14px; max-width: 62ch; }
+.opts { display: grid; gap: 8px; margin-bottom: 14px; }
+.opt { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 11px 13px; cursor: pointer; display: grid; grid-template-columns: 1.6rem 1fr; gap: 8px; align-items: start; }
+.opt:hover:not([disabled]) { border-color: var(--accent); }
+.opt .k { font-family: var(--font-mono); color: var(--muted); }
+.opt.correct { background: var(--good-soft); border-color: var(--good); }
+.opt.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.opt.picked { border-color: var(--accent); background: var(--accent-soft); }
+.opt[disabled] { cursor: default; }
+.opt.dim { opacity: 0.6; }
+.feedback { border-radius: 6px; padding: 12px 14px; margin-bottom: 14px; border: 1px solid var(--line); background: var(--bg); }
+.feedback.ok { border-color: var(--good); }
+.feedback.ko { border-color: var(--bad); }
+.feedback .verdict { font-weight: 700; margin-bottom: 4px; }
+.feedback.ok .verdict { color: var(--good); }
+.feedback.ko .verdict { color: var(--bad); }
+.snip { margin: 12px 0 0; }
+.snip .cap { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+.snip pre.code { margin-bottom: 8px; }
+.snips-title { font-weight: 600; margin-top: 12px; }
+.gap { font-family: var(--font-mono); font-size: 0.86rem; padding: 2px 4px; border-radius: 4px; border: 1px solid var(--accent); background: var(--surface); color: var(--ink); max-width: 100%; }
+.gap.good { border-color: var(--good); background: var(--good-soft); }
+.gap.bad { border-color: var(--bad); background: var(--bad-soft); }
+.answerbox { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.answerbox input { flex: 1 1 14rem; width: auto; }
+.seq { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; min-height: 2.2rem; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 8px 11px; cursor: pointer; text-align: left; }
+.chip.placed { border-color: var(--accent); background: var(--accent-soft); }
+.chip.correct { border-color: var(--good); background: var(--good-soft); }
+.chip.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.chip[disabled] { cursor: default; }
+.chip .no { font-family: var(--font-mono); color: var(--accent); margin-right: 8px; }
+.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin: 10px 0 16px; }
+.cat { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; border: 1px solid var(--line); border-radius: 6px; padding: 9px 11px; background: var(--surface); cursor: pointer; }
+.cat input { margin: 0; accent-color: var(--accent); width: 16px; height: 16px; }
+.cat .meter { grid-column: 1 / -1; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.cat .meter > div { height: 100%; background: var(--good); }
+.cat .sub { grid-column: 1 / -1; font-size: 0.82rem; color: var(--muted); }
+.score { font-family: var(--font-head); font-size: 2.6rem; font-weight: 700; line-height: 1; }
+details { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; background: var(--surface); }
+summary { cursor: pointer; font-weight: 600; }
+details > :not(summary) { margin-top: 10px; }
+.opts-row { display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.opts-row label { display: inline-flex; gap: 6px; align-items: center; }
+.opts-row .lbl { color: var(--muted); font-size: 0.88rem; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+/*__EXTRA_CSS__*/
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>__NAME__</h1>
+    <p>__TAGLINE__</p>
+<!--__SCOPE__-->
+  </header>
+  <div class="tabs" role="tablist" aria-label="Sections" id="tabs"></div>
+<!--__PANELS__-->
+</div>
+
+<script>
+'use strict';
+/*__QUIZ_DATA__*/
+
+/* ============================================================
+   OUTILS
+   ============================================================ */
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+// ~texte~ devient du code
+function fmt(s) { return esc(s).replace(/~(.+?)~/g, '<code>$1</code>'); }
+function $(id) { return document.getElementById(id); }
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = r[i]; r[i] = r[j]; r[j] = t; }
+  return r;
+}
+function normAnswer(s) { return String(s).toLowerCase().replace(/\s+/g, '').replace(/,/g, '.'); }
+
+/* ============================================================
+   ONGLETS (un onglet par section data-panel)
+   ============================================================ */
+const PANELS = Array.from(document.querySelectorAll('[data-panel]'));
+function showTab(name, fromHash) {
+  if (!PANELS.some(function (p) { return p.id === 'panel-' + name; })) name = PANELS[0].id.replace('panel-', '');
+  PANELS.forEach(function (p) {
+    const on = (p.id === 'panel-' + name);
+    p.hidden = !on;
+    $('tab-' + p.id.replace('panel-', '')).setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  if (!fromHash) { try { location.hash = name; } catch (e) { /* sans importance */ } }
+}
+PANELS.forEach(function (p) {
+  const name = p.id.replace('panel-', '');
+  const b = document.createElement('button');
+  b.className = 'tab'; b.setAttribute('role', 'tab'); b.id = 'tab-' + name; b.textContent = p.dataset.title;
+  b.addEventListener('click', function () { showTab(name, false); });
+  $('tabs').appendChild(b);
+});
+window.addEventListener('hashchange', function () { showTab(location.hash.replace('#', ''), true); });
+
+/* ============================================================
+   DONNEES ET STOCKAGE
+   ============================================================ */
+const QS = QUIZ.questions.map(function (q) {
+  const t = q.type || 'qcm';
+  return Object.assign({ level: 2, snippets: [] }, q, { type: t });
+});
+const CATS = QUIZ.categories;
+const STORE_KEY = 'quiz-' + QUIZ.project.slug + '-v1';
+let store = {};
+try { const r = localStorage.getItem(STORE_KEY); store = r ? JSON.parse(r) : {}; } catch (e) { store = {}; }
+function saveStore() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* tant pis */ } }
+function stat(id) { return store[id] || { ok: 0, ko: 0, streak: 0 }; }
+function acquired(q) { return stat(q.id).streak >= 2; }
+function isPractice(q) { return q.type === 'trou' || q.type === 'saisie' || q.type === 'ordre' || q.tag === 'enigme' || q.tag === 'bug'; }
+const TYPE_LABEL = { trou: 'Code à trous', saisie: 'À écrire', ordre: 'Dans l\'ordre' };
+const TAG_LABEL = { enigme: 'Énigme', bug: 'Chasse au bug' };
+const LEVEL_LABEL = { 1: 'Bases', 2: 'Comprendre', 3: 'Oral' };
+
+const run = { pool: [], i: 0, score: 0, answered: false, results: [], order: [], state: null };
+
+/* ============================================================
+   ECRAN DE DEPART
+   ============================================================ */
+function renderStart() {
+  const total = QS.length, acq = QS.filter(acquired).length;
+  const failedCount = QS.filter(function (q) { return stat(q.id).ko > 0 && !acquired(q); }).length;
+  let h = '<div class="card"><h2>' + total + ' questions</h2>';
+  h += '<p>Après chaque réponse, juste ou fausse, tu vois l\'explication et le code du projet concerné. Une question est <b>acquise</b> quand tu l\'as réussie 2 fois de suite. Ta progression est gardée dans ce navigateur.</p>';
+  h += '<p><b>Acquises : <span id="acq-total">' + acq + '</span> / ' + total + '</b></p><div class="cats">';
+  CATS.forEach(function (c) {
+    const list = QS.filter(function (q) { return q.cat === c.id; });
+    const a = list.filter(acquired).length;
+    h += '<label class="cat"><input type="checkbox" class="cat-check" value="' + esc(c.id) + '" checked><span><b>' + esc(c.name) + '</b></span>' +
+      '<span class="sub">' + a + ' / ' + list.length + ' acquises</span><span class="meter"><div style="width:' + Math.round(100 * a / Math.max(list.length, 1)) + '%"></div></span></label>';
+  });
+  h += '</div><div class="opts-row"><span class="lbl">Niveau</span>';
+  [1, 2, 3].forEach(function (l) {
+    h += '<label><input type="checkbox" class="lvl-check" value="' + l + '" checked> ' + LEVEL_LABEL[l] + ' (' + QS.filter(function (q) { return q.level === l; }).length + ')</label>';
+  });
+  h += '</div><div class="opts-row">' +
+    '<label><input type="radio" name="mode" value="ordre" checked> Dans l\'ordre du cours</label>' +
+    '<label><input type="radio" name="mode" value="melange"> Mélangé</label>' +
+    '<label>Nombre <select id="nb"><option value="0">Toutes</option><option value="10">10</option><option value="20">20</option><option value="40">40</option></select></label></div>';
+  h += '<div class="opts-row">' +
+    '<label><input type="checkbox" id="only-todo"> Pas encore acquises</label>' +
+    '<label><input type="checkbox" id="only-failed"> Déjà ratées (' + failedCount + ')</label>' +
+    '<label><input type="checkbox" id="only-practice"> Exercices pratiques seulement (' + QS.filter(isPractice).length + ')</label></div>';
+  h += '<div class="row"><button class="btn" id="go">Commencer</button><span class="muted small" id="start-msg"></span></div>';
+  if (Object.keys(store).length) h += '<p style="margin-top:16px"><button class="btn ghost" id="reset">Effacer ma progression</button></p>';
+  h += '</div>';
+  $('quiz-start').innerHTML = h;
+  $('go').addEventListener('click', startQuiz);
+  const rs = $('reset');
+  if (rs) rs.addEventListener('click', function () {
+    if (rs.dataset.sure) { store = {}; saveStore(); renderStart(); } else { rs.dataset.sure = '1'; rs.textContent = 'Cliquer encore pour confirmer'; }
+  });
+}
+function startQuiz() {
+  const cats = Array.from(document.querySelectorAll('.cat-check')).filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+  const lvls = Array.from(document.querySelectorAll('.lvl-check')).filter(function (c) { return c.checked; }).map(function (c) { return parseInt(c.value, 10); });
+  const mode = document.querySelector('input[name="mode"]:checked').value;
+  const nb = parseInt($('nb').value, 10);
+  let pool = QS.filter(function (q) {
+    return cats.indexOf(q.cat) >= 0 && lvls.indexOf(q.level) >= 0 &&
+      (!$('only-todo').checked || !acquired(q)) &&
+      (!$('only-failed').checked || (stat(q.id).ko > 0 && !acquired(q))) &&
+      (!$('only-practice').checked || isPractice(q));
+  });
+  if (mode === 'melange') pool = shuffle(pool);
+  if (nb > 0) pool = (mode === 'melange' ? pool : shuffle(pool)).slice(0, nb);
+  if (!pool.length) { $('start-msg').textContent = 'Aucune question avec ces choix.'; return; }
+  run.pool = pool; run.i = 0; run.score = 0; run.results = []; run.answered = false;
+  $('quiz-start').hidden = true; $('quiz-end').hidden = true; $('quiz-run').hidden = false;
+  renderQuestion();
+}
+
+/* ============================================================
+   UNE QUESTION
+   ============================================================ */
+function snippetsHtml(q) {
+  if (!q.snippets || !q.snippets.length) return '';
+  let h = '<div class="snips-title">Dans le code du projet</div>';
+  q.snippets.forEach(function (s) {
+    h += '<div class="snip"><div class="cap">' + esc(s.file) + ' · ligne ' + s.start + (s.rev ? ' · version de ' + esc(s.rev) + ' (avant)' : '') + '</div><pre class="code">' + esc(s.code) + '</pre></div>';
+  });
+  return h;
+}
+function renderQuestion() {
+  const q = run.pool[run.i];
+  run.answered = false; run.state = null;
+  const cat = CATS.filter(function (c) { return c.id === q.cat; })[0];
+  let h = '<div class="card"><div class="qhead"><span><span class="tag">' + esc(cat ? cat.name : q.cat) + '</span>';
+  const label = TAG_LABEL[q.tag] || TYPE_LABEL[q.type];
+  if (label) h += '<span class="tag practice">' + esc(label) + '</span>';
+  h += '<span class="tag">' + LEVEL_LABEL[q.level] + '</span></span><span>Question ' + (run.i + 1) + ' / ' + run.pool.length + ' &nbsp; Score ' + run.score + '</span></div>';
+  h += '<div class="progress"><div style="width:' + Math.round(100 * run.i / run.pool.length) + '%"></div></div>';
+  h += '<div class="qtext">' + fmt(q.q) + '</div>';
+  if (q.type === 'trou') {
+    h += '<pre class="code" id="gapcode"></pre>';
+  } else if (q.code) {
+    h += '<pre class="code">' + esc(q.code) + '</pre>';
+  }
+  h += '<div id="body"></div><div id="fb"></div><div class="row"><button class="btn" id="nextq" hidden></button></div></div>';
+  $('quiz-run').innerHTML = h;
+  const body = $('body');
+  if (q.type === 'qcm' || q.type === 'vf') {
+    run.order = q.type === 'vf' ? [0, 1] : shuffle(q.options.map(function (_, k) { return k; }));
+    const opts = q.type === 'vf' ? ['Vrai', 'Faux'] : q.options;
+    let o = '<div class="opts" id="opts">';
+    run.order.forEach(function (k, pos) { o += '<button class="opt" data-k="' + k + '"><span class="k">' + (pos + 1) + '</span><span>' + fmt(opts[k]) + '</span></button>'; });
+    body.innerHTML = o + '</div>';
+    document.querySelectorAll('.opt').forEach(function (b) { b.addEventListener('click', function () { answerChoice(parseInt(b.dataset.k, 10)); }); });
+  } else if (q.type === 'trou') {
+    renderGaps(q);
+  } else if (q.type === 'saisie') {
+    body.innerHTML = '<div class="answerbox"><input type="text" id="typed" autocomplete="off" spellcheck="false" aria-label="Ta réponse" placeholder="Ta réponse"><button class="btn" id="check">Valider</button></div>';
+    $('check').addEventListener('click', answerTyped);
+    $('typed').addEventListener('keydown', function (e) { if (e.key === 'Enter') answerTyped(); });
+    $('typed').focus();
+  } else if (q.type === 'ordre') {
+    renderOrder(q);
+  }
+  $('nextq').addEventListener('click', nextQuestion);
+}
+
+function finishAnswer(ok, extraHtml) {
+  const q = run.pool[run.i];
+  run.answered = true;
+  if (ok) run.score++;
+  run.results.push({ q: q, ok: ok });
+  const s = stat(q.id);
+  if (ok) { s.ok++; s.streak++; } else { s.ko++; s.streak = 0; }
+  store[q.id] = s; saveStore();
+  $('fb').innerHTML = '<div class="feedback ' + (ok ? 'ok' : 'ko') + '" role="status"><div class="verdict">' + (ok ? 'Bonne réponse' : 'Pas tout à fait') + '</div>' +
+    (extraHtml || '') + '<div>' + fmt(q.why) + '</div>' + snippetsHtml(q) + '</div>';
+  const nb = $('nextq');
+  nb.hidden = false;
+  nb.textContent = run.i + 1 < run.pool.length ? 'Question suivante' : 'Voir le résultat';
+  nb.focus();
+}
+
+/* ---- qcm et vrai/faux ---- */
+function answerChoice(k) {
+  if (run.answered) return;
+  const q = run.pool[run.i];
+  const good = q.type === 'vf' ? (q.truth ? 0 : 1) : 0;
+  const opts = q.type === 'vf' ? ['Vrai', 'Faux'] : q.options;
+  document.querySelectorAll('.opt').forEach(function (b) {
+    const kk = parseInt(b.dataset.k, 10);
+    b.disabled = true;
+    if (kk === good) b.classList.add('correct'); else if (kk === k) b.classList.add('wrong'); else b.classList.add('dim');
+  });
+  finishAnswer(k === good, k === good ? '' : '<div style="margin-bottom:6px">La bonne réponse : ' + fmt(opts[good]) + '</div>');
+}
+
+/* ---- code a trous ---- */
+function renderGaps(q) {
+  const pre = $('gapcode');
+  const parts = q.code.split(/___(\d+)___/);
+  pre.textContent = '';
+  run.state = { selects: [], good: [] };
+  for (let i = 0; i < parts.length; i++) {
+    if (i % 2 === 0) { pre.appendChild(document.createTextNode(parts[i])); continue; }
+    const idx = parseInt(parts[i], 10) - 1;
+    const opts = q.blanks[idx].options;
+    const sel = document.createElement('select');
+    sel.className = 'gap'; sel.setAttribute('aria-label', 'Trou ' + (idx + 1));
+    const ph = document.createElement('option'); ph.value = ''; ph.textContent = '?'; sel.appendChild(ph);
+    shuffle(opts.map(function (_, k) { return k; })).forEach(function (k) {
+      const o = document.createElement('option'); o.value = String(k); o.textContent = opts[k]; sel.appendChild(o);
+    });
+    sel.addEventListener('change', function () { $('check').disabled = run.state.selects.some(function (s) { return s.value === ''; }); });
+    run.state.selects.push(sel); run.state.good.push(0);
+    pre.appendChild(sel);
+  }
+  $('body').innerHTML = '<div class="row" style="margin-bottom:14px"><button class="btn" id="check" disabled>Valider</button></div>';
+  $('check').addEventListener('click', answerGaps);
+}
+function answerGaps() {
+  if (run.answered) return;
+  const q = run.pool[run.i];
+  let allOk = true;
+  run.state.selects.forEach(function (sel, i) {
+    const ok = sel.value === '0';
+    if (!ok) allOk = false;
+    sel.classList.add(ok ? 'good' : 'bad'); sel.disabled = true;
+  });
+  $('check').hidden = true;
+  const sol = q.code.replace(/___(\d+)___/g, function (_, n) { return q.blanks[parseInt(n, 10) - 1].options[0]; });
+  finishAnswer(allOk, allOk ? '' : '<div class="snips-title">Le code complet</div><pre class="code">' + esc(sol) + '</pre>');
+}
+
+/* ---- saisie ---- */
+function answerTyped() {
+  if (run.answered) return;
+  const q = run.pool[run.i];
+  const v = normAnswer($('typed').value);
+  if (!v) return;
+  const ok = q.answers.some(function (a) { return normAnswer(a) === v; });
+  $('typed').disabled = true; $('check').hidden = true;
+  finishAnswer(ok, ok ? '' : '<div style="margin-bottom:6px">Réponse attendue : <b>' + esc(q.answers[0]) + '</b></div>');
+}
+
+/* ---- remettre dans l'ordre ---- */
+function renderOrder(q) {
+  run.state = { seq: [], order: shuffle(q.items.map(function (_, k) { return k; })) };
+  $('body').innerHTML = '<p class="muted small">Clique sur les étapes dans le bon ordre.</p><div class="seq" id="seq" aria-live="polite"></div><div class="opts" id="pool"></div>' +
+    '<div class="row" style="margin-bottom:14px"><button class="btn ghost" id="undo">Annuler la dernière</button></div>';
+  drawOrder(q);
+  $('undo').addEventListener('click', function () { if (!run.answered) { run.state.seq.pop(); drawOrder(q); } });
+}
+function drawOrder(q) {
+  const st = run.state;
+  $('seq').innerHTML = st.seq.map(function (k, n) { return '<span class="chip placed"><span class="no">' + (n + 1) + '</span>' + fmt(q.items[k]) + '</span>'; }).join('');
+  const pool = $('pool'); pool.innerHTML = '';
+  st.order.forEach(function (k) {
+    if (st.seq.indexOf(k) >= 0) return;
+    const b = document.createElement('button'); b.className = 'chip'; b.dataset.k = k; b.innerHTML = fmt(q.items[k]);
+    b.addEventListener('click', function () {
+      if (run.answered) return;
+      st.seq.push(k);
+      if (st.seq.length === q.items.length) answerOrder(q); else drawOrder(q);
+    });
+    pool.appendChild(b);
+  });
+}
+function answerOrder(q) {
+  const st = run.state;
+  let ok = true;
+  $('seq').innerHTML = st.seq.map(function (k, n) {
+    const good = (k === n); if (!good) ok = false;
+    return '<span class="chip ' + (good ? 'correct' : 'wrong') + '"><span class="no">' + (n + 1) + '</span>' + fmt(q.items[k]) + '</span>';
+  }).join('');
+  $('pool').innerHTML = ''; $('undo').hidden = true;
+  finishAnswer(ok, ok ? '' : '<div class="snips-title">Le bon ordre</div><ol>' + q.items.map(function (t) { return '<li>' + fmt(t) + '</li>'; }).join('') + '</ol>');
+}
+
+function nextQuestion() {
+  if (!run.answered) return;
+  run.i++;
+  if (run.i >= run.pool.length) finish(); else renderQuestion();
+}
+
+/* ============================================================
+   FIN
+   ============================================================ */
+function finish() {
+  $('quiz-run').hidden = true; $('quiz-end').hidden = false;
+  const n = run.pool.length, pct = Math.round(100 * run.score / n);
+  const missed = run.results.filter(function (r) { return !r.ok; });
+  let h = '<div class="card"><h2>Résultat</h2><div class="row" style="gap:18px;align-items:baseline"><span class="score">' + run.score + ' / ' + n + '</span><span class="muted">' + pct + ' % de bonnes réponses</span></div>';
+  h += '<p style="margin-top:10px">' + (pct === 100 ? 'Sans faute. Reviens plus tard pour que les questions deviennent « acquises ».' : pct >= 75 ? 'Solide. Regarde surtout les questions ratées ci-dessous.' : 'Il reste à consolider : relis la fiche, puis refais seulement les erreurs.') + '</p>';
+  h += '<h3 style="margin-top:14px">Par thème</h3><div class="scroll"><table><tr><th>Thème</th><th>Réussies</th></tr>';
+  CATS.forEach(function (c) {
+    const l = run.results.filter(function (r) { return r.q.cat === c.id; });
+    if (!l.length) return;
+    h += '<tr><td>' + esc(c.name) + '</td><td>' + l.filter(function (r) { return r.ok; }).length + ' / ' + l.length + '</td></tr>';
+  });
+  h += '</table></div></div>';
+  if (missed.length) {
+    h += '<div class="card"><h2>À revoir (' + missed.length + ')</h2>';
+    missed.forEach(function (r) {
+      const q = r.q;
+      h += '<details><summary>' + fmt(q.q) + '</summary>' + (q.code && q.type !== 'trou' ? '<pre class="code">' + esc(q.code) + '</pre>' : '') +
+        '<p class="muted">' + fmt(q.why) + '</p>' + snippetsHtml(q) + '</details>';
+    });
+    h += '</div>';
+  }
+  h += '<div class="row">' + (missed.length ? '<button class="btn" id="redo">Refaire les questions ratées</button>' : '') + '<button class="btn ghost" id="again">Retour au départ</button></div>';
+  $('quiz-end').innerHTML = h;
+  const rd = $('redo');
+  if (rd) rd.addEventListener('click', function () {
+    run.pool = shuffle(missed.map(function (r) { return r.q; })); run.i = 0; run.score = 0; run.results = [];
+    $('quiz-end').hidden = true; $('quiz-run').hidden = false; renderQuestion();
+  });
+  $('again').addEventListener('click', function () { $('quiz-end').hidden = true; $('quiz-start').hidden = false; renderStart(); });
+}
+
+document.addEventListener('keydown', function (e) {
+  if ($('panel-quiz').hidden || $('quiz-run').hidden) return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
+  const q = run.pool[run.i];
+  if (!run.answered && (q.type === 'qcm' || q.type === 'vf') && /^[1-5]$/.test(e.key)) {
+    const k = run.order[parseInt(e.key, 10) - 1];
+    if (k !== undefined) answerChoice(k);
+  } else if (run.answered && (e.key === 'Enter' || e.key === 'ArrowRight')) {
+    e.preventDefault(); nextQuestion();
+  }
+});
+
+/* ============================================================
+   DEMARRAGE
+   ============================================================ */
+renderStart();
+/*__LABO_JS__*/
+showTab(location.hash.replace('#', '') || PANELS[0].id.replace('panel-', ''), true);
+</script>

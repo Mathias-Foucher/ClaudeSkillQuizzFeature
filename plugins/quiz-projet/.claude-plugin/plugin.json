@@ -1,0 +1,8 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "quiz-projet",
+  "version": "1.0.0",
+  "description": "Crée un quiz interactif (HTML) pour apprendre et présenter un projet de code : questions vérifiées dans le code, code à trous, énigmes calculées en exécutant le projet, chasses au bug, contrôle chiffré de la couverture.",
+  "author": { "name": "Mathias Foucher" },
+  "keywords": ["quiz", "apprentissage", "revision", "oral", "tests", "code"]
+}

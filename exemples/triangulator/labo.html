@@ -1,0 +1,42 @@
+    <div class="card">
+      <h2>1. La triangulation, pas à pas</h2>
+      <p>Clique dans la zone pour ajouter des points, ou choisis un exemple. L'algorithme du projet est rejoué ici, point par point. Les nombres à côté des points sont leurs <b>indices</b> (l'ordre où tu les as ajoutés), ceux qui se retrouvent dans les <span class="mono">Triangle</span>.</p>
+      <div class="row" style="margin-bottom:10px">
+        <label class="small muted" for="lab-example">Exemple</label>
+        <select id="lab-example">
+          <option value="">Choisir…</option>
+          <option value="carre">Carré</option>
+          <option value="centre">Carré avec un point au milieu</option>
+          <option value="grille">Grille 3×3</option>
+          <option value="alignes">3 points alignés et 1 à côté</option>
+          <option value="doublon">Carré avec un coin en double</option>
+          <option value="random">12 points au hasard</option>
+        </select>
+        <button class="btn ghost" id="lab-clear">Effacer</button>
+      </div>
+      <svg class="lab" id="lab-svg" viewBox="0 0 440 330" role="img" aria-label="Zone de dessin des points"></svg>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost" id="lab-prev">Précédent</button>
+        <button class="btn" id="lab-next">Suivant</button>
+        <button class="btn ghost" id="lab-end">Tout afficher</button>
+        <span class="small muted" id="lab-pos"></span>
+      </div>
+      <p class="small muted" style="margin:10px 0 0"><span class="key bas"></span>pile <span class="mono">bas</span> &nbsp; <span class="key haut"></span>pile <span class="mono">haut</span> &nbsp; cercle bleu : point en cours &nbsp; cercle rouge : doublon ignoré</p>
+      <div class="explain" id="lab-explain" aria-live="polite" style="margin-top:10px"></div>
+      <div id="lab-result" class="small"></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Des points aux octets</h2>
+      <p>Écris des points (un par ligne, <span class="mono">x y</span>) ou reprends ceux du dessin. Tu vois exactement les octets que <span class="mono">struct.pack</span> produit, avec les mêmes couleurs que dans la fiche.</p>
+      <label for="bytes-in" class="small muted">Points (x y)</label>
+      <textarea id="bytes-in" rows="5" spellcheck="false">0 0
+1 0
+0 1</textarea>
+      <div class="row" style="margin:10px 0 14px">
+        <button class="btn" id="bytes-go">Voir les octets</button>
+        <button class="btn ghost" id="bytes-from-lab">Reprendre les points du dessin</button>
+        <button class="btn ghost" id="bytes-tenth">Essayer 0.1</button>
+      </div>
+      <div id="bytes-out" aria-live="polite"></div>
+    </div>

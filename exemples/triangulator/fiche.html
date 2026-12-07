@@ -1,0 +1,111 @@
+    <div class="card">
+      <h2>Ce que fait le projet</h2>
+      <p>Le <b>Triangulator</b> est un petit serveur Flask. On lui donne l'identifiant d'un ensemble de points (un <i>PointSet</i>). Il va chercher ces points chez le <b>PointSetManager</b>, calcule des triangles entre eux, et renvoie le résultat (les <i>Triangles</i>) en binaire. Il ne stocke rien.</p>
+      <p>Le but du TP n'est pas l'algorithme : c'est de <b>prouver par des tests</b> que tout fonctionne, y compris quand ça se passe mal.</p>
+    </div>
+
+    <div class="card">
+      <h2>Le chemin d'une requête</h2>
+      <p class="muted small">Exemple : <span class="mono">GET /triangulation/123e4567-e89b-12d3-a456-426614174000</span></p>
+      <ol class="flow">
+        <li><span class="n">1</span><div><b>Le controller</b> reçoit la requête et vérifie que l'id est un UUID, sinon il répond 400. <span class="layer">infrastructure/controller</span></div></li>
+        <li><span class="n">2</span><div><b>Le service</b> prend la main et demande le PointSet au client. <span class="layer">application/service</span></div></li>
+        <li><span class="n">3</span><div><b>Le client HTTP</b> appelle <span class="mono">GET /pointset/{id}</span> chez le PointSetManager, et traduit les erreurs (404, 503, connexion refusée). <span class="layer">infrastructure/client</span></div></li>
+        <li><span class="n">4</span><div><b>Le codec</b> lit les octets reçus et en fait une liste de <span class="mono">Point</span>. S'ils sont invalides : erreur. <span class="layer">domain/binary_codec</span></div></li>
+        <li><span class="n">5</span><div><b>L'algorithme</b> calcule la liste de <span class="mono">Triangle</span>. <span class="layer">domain/triangulation_algorithm</span></div></li>
+        <li><span class="n">6</span><div><b>Le codec</b> encode points + triangles en octets, et le controller répond 200 avec ces octets. <span class="layer">domain puis infrastructure</span></div></li>
+      </ol>
+      <p class="small muted">Le <i>domain</i> ne connaît ni Flask ni le réseau. L'<i>application</i> orchestre. L'<i>infrastructure</i> parle HTTP. <span class="mono">main.py</span> assemble le tout.</p>
+    </div>
+
+    <div class="card">
+      <h2>Le format binaire, octet par octet</h2>
+      <div class="legend">
+        <span class="byte f-count">nombre</span><span class="byte f-x">x (float)</span><span class="byte f-y">y (float)</span><span class="byte f-idx">indice de sommet</span>
+      </div>
+      <h3>PointSet de 2 points : (1.5, 2) et (0, 1)</h3>
+      <div id="fiche-pointset"></div>
+      <p class="small muted">Chaque nombre prend 4 octets. Le <span class="mono">&lt;</span> signifie « petit bout d'abord » : l'entier 1 s'écrit <span class="mono">01 00 00 00</span>.</p>
+      <h3>Format struct utilisé dans le code</h3>
+      <div class="scroll">
+      <table>
+        <tr><th>Format</th><th>Signification</th><th>Octets</th><th>Où ?</th></tr>
+        <tr><td class="mono">"&lt;I"</td><td>1 entier positif (un compteur)</td><td>4</td><td>nombre de points, nombre de triangles</td></tr>
+        <tr><td class="mono">"&lt;ff"</td><td>2 nombres décimaux : x puis y</td><td>8</td><td>un point</td></tr>
+        <tr><td class="mono">"&lt;III"</td><td>3 entiers positifs</td><td>12</td><td>un triangle (3 indices)</td></tr>
+      </table>
+      </div>
+      <h3 style="margin-top:14px">Triangles : les points, puis les triangles</h3>
+      <div id="fiche-triangles"></div>
+      <p class="small muted">Taille d'un PointSet : <span class="mono">4 + 8 × nombre de points</span>. Taille d'un Triangles : <span class="mono">4 + 8 × points + 4 + 12 × triangles</span>. Ici : 4 + 24 + 4 + 12 = 44 octets.</p>
+    </div>
+
+    <div class="card">
+      <h2>L'algorithme en 5 phrases</h2>
+      <ol>
+        <li>On retire les <b>doublons</b> (on garde le premier de chaque point).</li>
+        <li>On trie les points <b>de gauche à droite</b> (puis de bas en haut s'ils ont le même x).</li>
+        <li>On garde deux piles d'indices : <span class="mono">bas</span> et <span class="mono">haut</span>, les deux contours de ce qu'on a déjà traité.</li>
+        <li>Chaque nouveau point <span class="mono">p</span> est à droite de tout le reste : il « voit » des arêtes du contour. Pour chaque arête vue, on crée un triangle avec <span class="mono">p</span> et on retire l'arête de la pile.</li>
+        <li>On ajoute <span class="mono">p</span> aux deux piles, et on passe au suivant.</li>
+      </ol>
+      <p>Pour savoir si <span class="mono">p</span> voit une arête <span class="mono">a→b</span>, on regarde le signe du <b>produit vectoriel</b> : négatif = en dessous (pile du bas), positif = au dessus (pile du haut), zéro = alignés (donc pas de triangle plat).</p>
+      <p class="muted small">Essaie-le dans l'onglet Labo, pas à pas, avec tes propres points.</p>
+    </div>
+
+    <div class="card">
+      <h2>Qui répond quoi</h2>
+      <div class="scroll">
+      <table>
+        <tr><th>Situation</th><th>Code</th><th>Champ <span class="mono">code</span> du JSON</th></tr>
+        <tr><td>Tout va bien (octets Triangles)</td><td class="mono">200</td><td class="muted">pas de JSON</td></tr>
+        <tr><td>L'id n'est pas un UUID</td><td class="mono">400</td><td class="mono">INVALID_POINT_SET_ID</td></tr>
+        <tr><td>Le PointSetManager répond 404</td><td class="mono">404</td><td class="mono">POINT_SET_NOT_FOUND</td></tr>
+        <tr><td>Le PointSetManager est injoignable, ou répond une autre erreur</td><td class="mono">503</td><td class="mono">POINT_SET_MANAGER_UNAVAILABLE</td></tr>
+        <tr><td>Octets reçus invalides</td><td class="mono">500</td><td class="mono">TRIANGULATION_FAILED</td></tr>
+      </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Les tests : 36 unitaires, 3 de performance</h2>
+      <div class="scroll">
+      <table>
+        <tr><th>Fichier</th><th>Ce qu'il vérifie</th></tr>
+        <tr><td class="mono">domain/test_binary_codec.py</td><td>Les octets à la main, l'aller-retour, et tous les cas d'octets cassés</td></tr>
+        <tr><td class="mono">domain/test_triangulation_algorithm.py</td><td>Nombre de triangles et aire totale : 3 points, carré, doublon, alignés, grille, désordre</td></tr>
+        <tr><td class="mono">application/service/…</td><td>Le service avec un faux client : ok, introuvable, indisponible, corrompu</td></tr>
+        <tr><td class="mono">infrastructure/controller/…</td><td>Les codes HTTP et le JSON d'erreur, avec un faux service</td></tr>
+        <tr><td class="mono">infrastructure/client/…</td><td>Le client avec un faux <span class="mono">urlopen</span> : 200, 404, 503, connexion impossible</td></tr>
+        <tr><td class="mono">test_bout_en_bout.py</td><td>Controller + service + codec + algo réels, seul le client est faux</td></tr>
+        <tr><td class="mono">test_main.py</td><td>L'application est bien assemblée</td></tr>
+        <tr><td class="mono">perf/test_performance.py</td><td>Temps d'encodage, de décodage et de triangulation de 1 000 à 100 000 points</td></tr>
+      </table>
+      </div>
+      <p class="small muted" style="margin-top:10px">Couverture : 99 %. La seule ligne non couverte est <span class="mono">app.run(...)</span> dans main.py.</p>
+    </div>
+
+    <div class="card">
+      <h2>Les commandes</h2>
+      <pre class="code">source .venv/bin/activate     # une fois par terminal
+make unit_test                # tests sauf perf
+make perf_test                # tests de perf seulement
+make test                     # tous les tests
+make lint                     # ruff
+make coverage                 # couverture, échoue sous 80 %
+make doc                      # documentation HTML dans docs/
+python -m triangulator.main   # lance le serveur (port 8000)</pre>
+    </div>
+
+    <div class="card">
+      <h2>Les décisions à savoir défendre</h2>
+      <ul>
+        <li>Moins de 3 points, ou points tous alignés : <b>liste vide</b>, pas d'erreur. Le PointSet n'est pas invalide, il n'a juste aucun triangle.</li>
+        <li>Octets en trop dans un binaire : <b>erreur</b>. Un binaire qui ne correspond pas à ce qu'il annonce est suspect.</li>
+        <li>Plan : le PointSetManager injoignable devait donner 404, le yml dit <b>503</b>. Corrigé dans le code, expliqué dans le RETEX.</li>
+        <li>Pas prévu au plan : le <b>client HTTP</b>, ajouté pour pouvoir tester le service sans réseau.</li>
+        <li>4 exceptions et pas 8 : l'id invalide est vérifié directement dans le controller.</li>
+        <li>L'algorithme donne une triangulation <b>valide</b>, pas forcément de Delaunay. L'énoncé ne demande rien de plus.</li>
+        <li>Limites connues : format little-endian supposé, pas testé avec un vrai PointSetManager, une erreur imprévue donne la page 500 HTML de Flask.</li>
+      </ul>
+    </div>
